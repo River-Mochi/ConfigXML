@@ -23,100 +23,17 @@ namespace ConfigXML
     {
         public static void DumpPrefabStatus()
         {
-            string assetPath = Mod.GetAssetPathSafe();
-            bool useLocal = Mod.setting != null && Mod.setting.UseLocalConfig;
-
-            ConfigurationXml? config = useLocal
-                ? ConfigToolXml.LoadLocalConfig(assetPath)
-                : ConfigToolXml.LoadPresetConfig(assetPath);
-
-            if (config == null || config.Prefabs == null || config.Prefabs.Count == 0)
-            {
-                Mod.Log("DumpPrefabStatus: config has no Prefabs to check.");
-                return;
-            }
-
-            World? world = World.DefaultGameObjectInjectionWorld;
-            if (world == null)
-            {
-                Mod.Log("DumpPrefabStatus: default ECS world not available; skip.");
-                return;
-            }
-
-            PrefabSystem prefabSystem;
-            try
-            {
-                prefabSystem = world.GetOrCreateSystemManaged<PrefabSystem>();
-            }
-            catch (Exception ex)
-            {
-                Mod.Log($"DumpPrefabStatus: failed to get PrefabSystem: {ex.GetType().Name}: {ex.Message}");
-                return;
-            }
-
-            string mode = useLocal ? "CUSTOM" : "PRESETS";
-
-            int ok = 0;
-            int missing = 0;
-            int noEntity = 0;
-
-            Mod.Log($"{Mod.ModTag} === PREFAB STATUS DUMP BEGIN ({mode}) ===");
-            Mod.Log($"{Mod.ModTag} Total prefabs in config: {config.Prefabs.Count}");
-            Mod.Log($"{Mod.ModTag} Output mode: PROBLEMS ONLY");
-
-            string folder = Path.Combine(Application.persistentDataPath, "ModsData", "ConfigXML");
-            Directory.CreateDirectory(folder);
-            string filePath = Path.Combine(folder, $"PrefabStatus_{mode}.txt");
-
-            using (var writer = new StreamWriter(new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.Read)))
-            {
-                writer.WriteLine($"{Mod.ModTag} Prefab Status Dump ({mode})");
-                writer.WriteLine($"Total prefabs in config: {config.Prefabs.Count}");
-                writer.WriteLine($"Generated: {DateTime.Now}");
-                writer.WriteLine();
-
-                foreach (PrefabXml prefabXml in config.Prefabs)
-                {
-                    PrefabID id = new PrefabID(prefabXml.Type, prefabXml.Name);
-
-                    string status;
-                    if (!prefabSystem.TryGetPrefab(id, out PrefabBase prefab))
-                    {
-                        status = "MISSING";
-                        missing++;
-                    }
-                    else if (!prefabSystem.TryGetEntity(prefab, out _))
-                    {
-                        status = "NO_ENTITY";
-                        noEntity++;
-                    }
-                    else
-                    {
-                        status = "OK";
-                        ok++;
-                    }
-
-                    if (status != "OK")
-                    {
-                        Mod.Log($"{Mod.ModTag} PREFAB {status}: {prefabXml}");
-                    }
-
-                    writer.WriteLine($"{status}\t{prefabXml.Type}\t{prefabXml.Name}");
-                }
-
-                writer.WriteLine();
-                writer.WriteLine($"Summary: OK={ok}, NO_ENTITY={noEntity}, MISSING={missing}");
-                writer.WriteLine("Note: MISSING prefabs from DLC you do not own is normal.");
-            }
-
-            Mod.Log($"{Mod.ModTag} Summary: OK={ok}, NO_ENTITY={noEntity}, MISSING={missing}");
-            Mod.Log($"{Mod.ModTag} Note: MISSING prefabs from DLC you do not own is normal.");
-            Mod.Log($"{Mod.ModTag} Status file saved to {filePath}");
-            Mod.Log($"{Mod.ModTag} === PREFAB STATUS DUMP END ===");
+            ReadAndApply(validateOnly: true);
         }
 
         public static void DumpXMLComponentFields()
         {
+            if (Mod.setting?.VanillaReset == true)
+            {
+                Mod.Log("Select Presets or Custom before dumping configured fields.");
+                return;
+            }
+
             string assetPath = Mod.GetAssetPathSafe();
             bool useLocal = Mod.setting != null && Mod.setting.UseLocalConfig;
 
@@ -212,12 +129,6 @@ namespace ConfigXML
             }
 
             Mod.Log($"{Mod.ModTag} Component field dump saved to {filePath}");
-        }
-
-        // Back-compat wrapper (older Setting.cs referenced this name).
-        public static void DumpConfiguredPrefabFieldsToFile()
-        {
-            DumpXMLComponentFields();
         }
 
         private static void DumpObjectFieldsToWriter(StreamWriter writer, string label, object obj)

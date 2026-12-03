@@ -38,10 +38,13 @@ namespace ConfigXML
         public static Setting? setting { get; private set; }
 
         private static bool s_BannerLogged;
+        private GameManager? m_GameManager;
+        internal static bool PrefabsReady { get; private set; }
 
         public void OnLoad(UpdateSystem updateSystem)
         {
             instance = this;
+            PrefabsReady = false;
 
             if (!s_BannerLogged)
             {
@@ -105,12 +108,36 @@ namespace ConfigXML
                 s_Log.Warn($"EnsureModsDataSeeded failed: {ex.GetType().Name}: {ex.Message}");
             }
 
+            m_GameManager = gameManager;
+            gameManager.onWorldReady += OnWorldReady;
+            if (gameManager.shouldUpdateWorld)
+            {
+                OnWorldReady();
+            }
+        }
+
+        private void OnWorldReady()
+        {
+            if (m_GameManager != null)
+            {
+                m_GameManager.onWorldReady -= OnWorldReady;
+            }
+
+            PrefabsReady = true;
             ConfigTool.ReadAndApply();
         }
 
         public void OnDispose()
         {
             s_Log.Info(nameof(OnDispose));
+            if (m_GameManager != null)
+            {
+                m_GameManager.onWorldReady -= OnWorldReady;
+                m_GameManager = null;
+            }
+
+            PrefabsReady = false;
+            ConfigTool.ClearSession();
 
             if (setting != null)
             {
@@ -143,14 +170,6 @@ namespace ConfigXML
         public static void Log(string message)
         {
             SafeLogInfo(message);
-        }
-
-        // Verbose is permanently disabled (buttons + files are the approved “deep dump” mechanism).
-        public static bool IsVerboseEnabled => false;
-
-        public static void LogIfVerbose(string message)
-        {
-            // Intentionally a no-op. prevents accidental huge dumps.
         }
 
         private static void SafeLogInfo(string message)

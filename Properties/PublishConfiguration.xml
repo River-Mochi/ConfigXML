@@ -37,6 +37,8 @@ Number of **preset** buildings and extensions: **222**.
 - ✅ Open Options > Custom > [Open Config folder] to create a customizable Config.xml file.
 - Refer to info / examples in Config.xml for how to add / alter components (edit with Notepad++ or similar).
 - New changes can be "Applied" even during the game without a restart (options menu).
+- **Vanilla Reset** removes Config-XML's own prefab changes where possible. Existing buildings may still need rebuilding.
+- Custom files are backed up before resetting. Invalid entries are reported in the one-shot configuration scan.
 
 ### Notes
 
@@ -86,6 +88,9 @@ in Services buildings and other small adjustments. I encourage contribution to t
 <!--ChangeLog Value="" /-->
 <ChangeLog>
 - Update for game version 1.7.0
+- Apply after prefab loading; restore previous overrides when switching modes.
+- Added Vanilla Reset, configuration validation and improved reports.
+- Back up custom Config.xml before resetting.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon-->
 <ExternalLink Type="discord" Url="https://discord.gg/HTav7ARPs2" />

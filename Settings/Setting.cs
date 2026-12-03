@@ -63,6 +63,7 @@ namespace ConfigXML
         // Backing fields for mutually exclusive toggles.
         private bool m_UseModPresets;
         private bool m_UseLocalConfig;
+        private bool m_VanillaReset;
 
         public Setting(IMod mod)
             : base(mod)
@@ -87,35 +88,9 @@ namespace ConfigXML
             get => m_UseModPresets;
             set
             {
-                // Prevent both toggles from being false.
-                if (!value && !m_UseLocalConfig)
+                if (value && !m_UseModPresets)
                 {
-                    return;
-                }
-
-                bool changed = m_UseModPresets != value;
-                m_UseModPresets = value;
-
-                if (!m_UseModPresets)
-                {
-                    return;
-                }
-
-                // Presets on => custom off.
-                m_UseLocalConfig = false;
-
-                if (!changed)
-                {
-                    return;
-                }
-
-                try
-                {
-                    ConfigTool.ReadAndApply();
-                }
-                catch (Exception ex)
-                {
-                    Mod.Log($"Use Presets apply failed: {ex.GetType().Name}: {ex.Message}");
+                    SelectMode(false, false);
                 }
             }
         }
@@ -126,36 +101,36 @@ namespace ConfigXML
             get => m_UseLocalConfig;
             set
             {
-                // Prevent both toggles from being false.
-                if (!value && !m_UseModPresets)
+                if (value && !m_UseLocalConfig)
                 {
-                    return;
+                    SelectMode(true, false);
                 }
+            }
+        }
 
-                bool changed = m_UseLocalConfig != value;
-                m_UseLocalConfig = value;
-
-                if (!m_UseLocalConfig)
+        [SettingsUISection(kSection, kToggleGroup)]
+        public bool VanillaReset
+        {
+            get => m_VanillaReset;
+            set
+            {
+                if (value && !m_VanillaReset)
                 {
-                    return;
+                    SelectMode(false, true);
                 }
+            }
+        }
 
-                // Custom on => presets off.
-                m_UseModPresets = false;
+        private void SelectMode(bool custom, bool vanilla)
+        {
+            m_UseModPresets = !custom && !vanilla;
+            m_UseLocalConfig = custom;
+            m_VanillaReset = vanilla;
 
-                if (!changed)
-                {
-                    return;
-                }
-
-                try
-                {
-                    ConfigTool.ReadAndApply();
-                }
-                catch (Exception ex)
-                {
-                    Mod.Log($"Use Custom apply failed: {ex.GetType().Name}: {ex.Message}");
-                }
+            // Settings deserialization must not patch prefabs during boot.
+            if (Mod.PrefabsReady)
+            {
+                ConfigTool.ReadAndApply();
             }
         }
 
@@ -250,7 +225,7 @@ namespace ConfigXML
 
         [SettingsUIMultilineText]
         [SettingsUISection(kSection, kConfigUsageGroup)]
-        [SettingsUIHideByCondition(typeof(Setting), nameof(UseLocalConfig), false)]
+        [SettingsUIHideByCondition(typeof(Setting), nameof(UseModPresets), true)]
         public string PresetUsageSteps => string.Empty;
 
         [SettingsUIMultilineText]
@@ -365,21 +340,13 @@ namespace ConfigXML
             }
         }
 
-        // VerboseLogs: DEBUG-only UI; hidden/no-op in Release (keeps locale keys stable).
-#if DEBUG
-        [SettingsUISection(kDebugSection, kDebugGroup)]
-        public bool VerboseLogs
-        {
-            get; set;
-        }
-#else
+        // Keep the old serialized property for compatibility; no longer shown.
         [SettingsUIHidden]
         public bool VerboseLogs
         {
             get => false;
             set { }
         }
-#endif
 
         // -------------------------------
         // Helpers
@@ -427,6 +394,7 @@ namespace ConfigXML
             // Default: PRESETS (no CUSTOM ModsData file).
             m_UseModPresets = true; 
             m_UseLocalConfig = false;
+            m_VanillaReset = false;
 
             VerboseLogs = false;   // currently disabled for all.
         }

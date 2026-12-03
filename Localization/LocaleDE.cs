@@ -80,6 +80,9 @@ namespace ConfigXML
                 // Actions tab: Buttons (custom only)
                 // -----------------------------
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VanillaReset)), "Vanilla zurücksetzen" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.VanillaReset)), "Setzt Config-XML-Änderungen an Vorlagen zurück. Erkannte Änderungen anderer Mods bleiben erhalten. Gebäude ggf. neu bauen." },
+
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenConfigFile)), "CONFIG-ORDNER ÖFFNEN" },
                 {
                     m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenConfigFile)),
@@ -113,7 +116,7 @@ namespace ConfigXML
                 },
                 {
                     m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "<ModsData/ConfigXML/Config.xml> mit Standard (Presets) überschreiben?\n\nNeue Datei ERSETZT die vorhandene."
+                    "<ModsData/ConfigXML/Config.xml> mit Standard (Presets) überschreiben?\n\nNeue Datei ERSETZT die vorhandene." + "\n\n" + "Vor dem Zurücksetzen wird eine Sicherung erstellt."
                 },
 
                 // ----------------------------------
@@ -154,15 +157,8 @@ namespace ConfigXML
                 // Debug tab: status, dumps, reset, verbose
                 // --------------------------------------
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Prefab-Status ins Log schreiben" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)),
-                    "**FORTGESCHRITTENE**\n" +
-                    "• Einmal-Check: loggt, ob jeder Prefab in Config.xml OK ist oder Missing.\n" +
-                    "• Nützlich nach Patches (Einträge finden, die nicht mehr passen).\n" +
-                    "• Missing-Prefabs aus DLCs, die du nicht besitzt, sind normal.\n\n" +
-                    "• Ausgabedatei: <ModsData/ConfigXML/PrefabStatus_PRESETS.txt> oder <PrefabStatus_CUSTOM.txt>"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Konfiguration prüfen" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "Prüft Vorlagen, Komponenten, Felder und Werte ohne Änderungen. Bericht: ModsData/ConfigXML/PrefabStatus_*.txt." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "Komponentenfelder exportieren (einmalig)" },
                 {
@@ -184,7 +180,7 @@ namespace ConfigXML
                 },
                 {
                     m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "<ModsData/ConfigXML/Config.xml> mit Standard überschreiben?\nEigene Änderungen werden ersetzt."
+                    "<ModsData/ConfigXML/Config.xml> mit Standard überschreiben?\nEigene Änderungen werden ersetzt." + "\n\n" + "Vor dem Zurücksetzen wird eine Sicherung erstellt."
                 },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "Ausführliche Logs (nur Debug)" },

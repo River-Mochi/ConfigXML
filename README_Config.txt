@@ -3,6 +3,12 @@ Config.xml - Service Building Changes
 README_Config.txt last update: Jan 1, 2026
 SHORT GUIDE
 
+Modes: Recommended Presets, Use Custom File, Vanilla Reset.
+Vanilla Reset restores session-local prefab overrides still owned by Config-XML; it does not overwrite Config.xml or rebuild existing buildings.
+Switching modes or removing entries restores obsolete overrides when possible.
+Invalid fields abort application before writes; missing DLC prefabs are reported and skipped.
+Debug > Scan configuration checks fields without applying. See ModsData/ConfigXML/PrefabStatus_*.txt.
+
 ======= EASY START =========
 1. a. Options UI, select Custom > Open Folder, use Notepad++ app (or similar) to open Config.xml.
 1. b. Change m_Workplaces **valueInt** number in any of the buildings in the file (below the guide), save the file and close.
@@ -10,7 +16,7 @@ SHORT GUIDE
 1. d. Done, now any new buildings created in the city of the one you changed will have the new maximum worker value. Old buildings retain the old values.
 
 ======== More Complex =========
-2. a. IMPORTANT: never set workplace counts to 0. Use a small positive value instead (e.g. 1–5).
+2. a. IMPORTANT: never set workplace counts to 0. Use a small positive value instead (e.g. 1â€“5).
 2. b. if you want to add new/more building types to this file, then follow these instructions.
 2. c. Configuration is stored in the hierarchical form: Prefab -> Component -> Field.
 3. PREFABS
@@ -25,13 +31,12 @@ SHORT GUIDE
 6. IMPORTANT
    a. Do NOT modify fields that hold other data types, arrays, references, etc. This may crash the game.
    b. Use local Config.xml for your own parameters.
-   c. Enable Detailed logging if you want to see a very detailed log of what the mod is doing.
-   d. Otherwise, LEAVE Debug Verbose logging DISABLED, OFF - long logs HURT performance.
+   c. Read the one-shot PrefabStatus report for validation and applied values.
 
 7. Examples below, e.g., can change HighSchool01 from 30 to 50 employees. All new high schools will have higher maximum workers.
    a. Options Settings: "APPLY" must be clicked for file changes to be updated and applied.
    b. Only new buildings get the new employee numbers, you have to delete/remake old buildings for the change.
-   c. If you mess up and want an all new Config.xml, use the "Reset New" button.
+   c. If you mess up and want an all new Config.xml, use Reset to Default Config. The old custom file is backed up first.
 8. Config_Dump.xml is just a clean, serialized copy of whatever the mod successfully loaded
    a. Don't worry about this file, it's auto generated from Config.xml.
 9. This Mod focuses on safely changing the **number of Workers** at all Service buildings.

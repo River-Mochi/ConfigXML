@@ -80,6 +80,9 @@ namespace ConfigXML
                 // Actions tab: Buttons (custom only)
                 // -----------------------------
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VanillaReset)), "기본 게임 값으로 복원" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.VanillaReset)), "Config-XML의 변경을 되돌립니다. 감지된 다른 모드의 변경은 유지됩니다. 기존 건물은 다시 지어야 할 수 있습니다." },
+
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenConfigFile)), "CONFIG 폴더 열기" },
                 {
                     m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenConfigFile)),
@@ -113,7 +116,7 @@ namespace ConfigXML
                 },
                 {
                     m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "<ModsData/ConfigXML/Config.xml> 을 기본(프리셋) 파일로 덮어쓸까요?\n\n새 파일이 기존 파일을 교체합니다."
+                    "<ModsData/ConfigXML/Config.xml> 을 기본(프리셋) 파일로 덮어쓸까요?\n\n새 파일이 기존 파일을 교체합니다." + "\n\n" + "초기화 전에 사용자 파일을 백업합니다."
                 },
 
                 // ----------------------------------
@@ -154,15 +157,8 @@ namespace ConfigXML
                 // Debug tab: status, dumps, reset, verbose
                 // --------------------------------------
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Prefab 상태를 로그로 덤프" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)),
-                    "**고급 사용자**\n" +
-                    "• 1회 체크: Config.xml 의 각 prefab 이 OK / Missing 인지 로그로 남깁니다.\n" +
-                    "• 패치 후 어떤 항목이 안 맞는지 볼 때 유용.\n" +
-                    "• 없는 DLC 때문에 Missing 뜨는 건 정상입니다.\n\n" +
-                    "• 출력 파일: <ModsData/ConfigXML/PrefabStatus_PRESETS.txt> 또는 <PrefabStatus_CUSTOM.txt>"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "설정 검사" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "변경 없이 프리팹, 컴포넌트, 필드 및 값을 검사합니다. 보고서: ModsData/ConfigXML/PrefabStatus_*.txt" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "컴포넌트 필드 덤프(1회)" },
                 {
@@ -184,7 +180,7 @@ namespace ConfigXML
                 },
                 {
                     m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "<ModsData/ConfigXML/Config.xml> 을 기본 파일로 덮어쓸까요?\n커스텀 변경사항은 교체됩니다."
+                    "<ModsData/ConfigXML/Config.xml> 을 기본 파일로 덮어쓸까요?\n커스텀 변경사항은 교체됩니다." + "\n\n" + "초기화 전에 사용자 파일을 백업합니다."
                 },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "상세 로그(디버그 전용)" },

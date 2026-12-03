@@ -80,6 +80,9 @@ namespace ConfigXML
                 // Actions tab: Buttons (custom only)
                 // -----------------------------
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VanillaReset)), "バニラ設定に戻す" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.VanillaReset)), "Config-XML による変更を元に戻します。他の MOD の変更を検出した場合は維持します。既存の建物は再建が必要な場合があります。" },
+
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenConfigFile)), "CONFIG フォルダを開く" },
                 {
                     m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenConfigFile)),
@@ -113,7 +116,7 @@ namespace ConfigXML
                 },
                 {
                     m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "<ModsData/ConfigXML/Config.xml> をデフォルト（プリセット）ファイルで上書きする？\n\n新しいファイルは既存ファイルを置き換えます。"
+                    "<ModsData/ConfigXML/Config.xml> をデフォルト（プリセット）ファイルで上書きする？\n\n新しいファイルは既存ファイルを置き換えます。" + "\n\n" + "リセット前にカスタムファイルをバックアップします。"
                 },
 
                 // ----------------------------------
@@ -154,15 +157,8 @@ namespace ConfigXML
                 // Debug tab: status, dumps, reset, verbose
                 // --------------------------------------
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Prefab ステータスをログに出力" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)),
-                    "**上級者向け**\n" +
-                    "• 1回だけチェック: Config.xml の各 prefab が OK / Missing かをログに出します。\n" +
-                    "• パッチ後に、合わなくなった項目の確認に便利。\n" +
-                    "• 未所持DLCの Missing は普通です。\n\n" +
-                    "• 出力ファイル: <ModsData/ConfigXML/PrefabStatus_PRESETS.txt> または <PrefabStatus_CUSTOM.txt>"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "設定を確認" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "プレハブ、コンポーネント、フィールドと値を変更せず確認します。レポート: ModsData/ConfigXML/PrefabStatus_*.txt" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "コンポーネント項目をダンプ（1回）" },
                 {
@@ -184,7 +180,7 @@ namespace ConfigXML
                 },
                 {
                     m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "<ModsData/ConfigXML/Config.xml> をデフォルトファイルで上書きする？\nカスタム変更は置き換えになります。"
+                    "<ModsData/ConfigXML/Config.xml> をデフォルトファイルで上書きする？\nカスタム変更は置き換えになります。" + "\n\n" + "リセット前にカスタムファイルをバックアップします。"
                 },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "詳細ログ（デバッグ用）" },

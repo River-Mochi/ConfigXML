@@ -264,15 +264,17 @@ namespace ConfigXML
                 var assetDir = GetAssetDirectorySafe(assetPath);
                 if (string.IsNullOrEmpty(assetDir))
                 {
-                    Mod.Warn("LoadPresetConfig: could not determine mod folder; falling back to local Config.xml.");
-                    return LoadLocalConfig(assetPath);
+                    Mod.Warn("LoadPresetConfig: could not determine mod folder; no preset changes applied.");
+                    _config = null;
+                    return null;
                 }
 
                 var shippedPath = Path.Combine(assetDir, _configFileName);
                 if (!File.Exists(shippedPath))
                 {
-                    Mod.Warn($"LoadPresetConfig: shipped Config.xml not found at {shippedPath}; falling back to local Config.xml.");
-                    return LoadLocalConfig(assetPath);
+                    Mod.Warn($"LoadPresetConfig: shipped Config.xml not found at {shippedPath}; no preset changes applied.");
+                    _config = null;
+                    return null;
                 }
 
                 var serializer = new XmlSerializer(typeof(ConfigurationXml));
@@ -283,7 +285,7 @@ namespace ConfigXML
 
                 if (_config == null || _config.Prefabs == null || _config.Prefabs.Count == 0)
                 {
-                    Mod.Warn($"LoadPresetConfig: configuration loaded from {shippedPath} but Prefabs list is empty; nothing to apply.");
+                    Mod.Warn($"LoadPresetConfig: configuration loaded from {shippedPath} but Prefabs list is empty; no overrides requested.");
                 }
 
                 return _config;
@@ -319,7 +321,7 @@ namespace ConfigXML
 
                 if (_config == null || _config.Prefabs == null || _config.Prefabs.Count == 0)
                 {
-                    Mod.Warn("LoadLocalConfig: configuration loaded but Prefabs list is empty; nothing to apply.");
+                    Mod.Warn("LoadLocalConfig: configuration loaded but Prefabs list is empty; no overrides requested.");
                 }
 
                 SaveConfig(); // keep dump snapshot, but do not log it
@@ -393,6 +395,19 @@ namespace ConfigXML
                 }
 
                 Directory.CreateDirectory(Path.GetDirectoryName(configPath)!);
+                if (File.Exists(configPath))
+                {
+                    string backupPath = configPath + ".bak";
+                    // Keep the previous backup as well if the player resets twice.
+                    if (File.Exists(backupPath))
+                    {
+                        backupPath += "." + Guid.NewGuid().ToString("N");
+                    }
+
+                    File.Copy(configPath, backupPath, overwrite: false);
+                    Mod.Log($"Custom configuration backup: {backupPath}");
+                }
+
                 File.Copy(shippedPath, configPath, overwrite: true);
                 Mod.Log($"Restore Default Config.xml: copied\nfrom {shippedPath}\nto {configPath}.");
 

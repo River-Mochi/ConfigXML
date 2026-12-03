@@ -25,8 +25,8 @@
 6. IMPORTANT
    a. Do NOT modify fields that hold other data types, arrays, references, etc. This may crash the game.
    b. Use local Config.xml for your own parameters.
-   c. Enable Detailed logging if you want to see a very detailed log of what the mod is doing.
-   d. Otherwise, LEAVE Debug Verbose logging DISABLED, OFF - long logs HURT performance.
+   c. Debug > Scan configuration checks the file without applying. See PrefabStatus reports in ModsData/ConfigXML.
+   d. Reset to Default Config backs up the custom file; Vanilla Reset restores owned prefab changes without editing this file.
 
 7. Examples below, e.g., can change HighSchool01 from 30 to 50 employees. All new high schools will have higher maximum workers.
    a. Options Settings: "APPLY" must be clicked for file changes to be updated and applied.

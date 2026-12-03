@@ -67,38 +67,5 @@ namespace ConfigXML
             return Path.Combine(dir, _dumpFileName);
         }
 
-        // --------------------------------------------
-        // Resolved path helpers (match load behavior)
-        // --------------------------------------------
-
-        internal static string GetCustomConfigPathResolved(string assetPath)
-        {
-            EnsureModsDataSeeded(assetPath);
-            return GetConfigFilePath();
-        }
-
-        // Back-compat name (older code used “local” to mean ModsData CUSTOM).
-        internal static string GetLocalConfigPathResolved(string assetPath)
-        {
-            return GetCustomConfigPathResolved(assetPath);
-        }
-
-        internal static string GetPresetConfigPathResolved(string assetPath)
-        {
-            // Mirrors LoadPresetConfig(): if we can't find shipped, we fall back to CUSTOM.
-            var assetDir = GetAssetDirectorySafe(assetPath);
-            if (string.IsNullOrEmpty(assetDir))
-            {
-                return GetCustomConfigPathResolved(assetPath);
-            }
-
-            var shippedPath = Path.Combine(assetDir, _configFileName);
-            if (!File.Exists(shippedPath))
-            {
-                return GetCustomConfigPathResolved(assetPath);
-            }
-
-            return shippedPath;
-        }
     }
 }

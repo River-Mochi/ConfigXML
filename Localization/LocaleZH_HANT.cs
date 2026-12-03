@@ -80,6 +80,9 @@ namespace ConfigXML
                 // Actions tab: Buttons (custom only)
                 // -----------------------------
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VanillaReset)), "恢復原版" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.VanillaReset)), "撤銷 Config-XML 的修改，保留偵測到的其他模組修改。現有建築可能需要重建。" },
+
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenConfigFile)), "開啟 CONFIG 資料夾" },
                 {
                     m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenConfigFile)),
@@ -113,7 +116,7 @@ namespace ConfigXML
                 },
                 {
                     m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "用預設（預設集）檔覆蓋 <ModsData/ConfigXML/Config.xml>？\n\n新檔案會取代現有檔案。"
+                    "用預設（預設集）檔覆蓋 <ModsData/ConfigXML/Config.xml>？\n\n新檔案會取代現有檔案。" + "\n\n" + "重設前會備份自訂檔案。"
                 },
 
                 // ----------------------------------
@@ -154,15 +157,8 @@ namespace ConfigXML
                 // Debug tab: status, dumps, reset, verbose
                 // --------------------------------------
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "輸出 Prefab 狀態（1次）" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)),
-                    "**進階玩家**\n" +
-                    "• 一次性檢查：記錄 Config.xml 內每個 prefab 是 OK 或 Missing。\n" +
-                    "• 更新補丁後用來看哪些條目不再匹配。\n" +
-                    "• 沒買的 DLC 導致 Missing 很正常。\n\n" +
-                    "• 輸出檔：<ModsData/ConfigXML/PrefabStatus_PRESETS.txt> 或 <PrefabStatus_CUSTOM.txt>"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "檢查設定" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "檢查預製件、元件、欄位和目前數值，不套用修改。報告：ModsData/ConfigXML/PrefabStatus_*.txt。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "輸出元件欄位（1次）" },
                 {
@@ -184,7 +180,7 @@ namespace ConfigXML
                 },
                 {
                     m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "用預設檔覆蓋 <ModsData/ConfigXML/Config.xml>？\n任何自訂修改都會被取代。"
+                    "用預設檔覆蓋 <ModsData/ConfigXML/Config.xml>？\n任何自訂修改都會被取代。" + "\n\n" + "重設前會備份自訂檔案。"
                 },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "詳細日誌（僅除錯）" },

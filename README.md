@@ -18,10 +18,14 @@ Number of configured buildings and extensions: **222**.
 
 ### Building configuration
 - The configuration is kept in the `Config.xml` file that comes with the mod.
-- The file is loaded when the game starts or when you click “APPLY new configuration now” in options.
+- The selected configuration is applied after vanilla finishes loading prefabs, or when you change modes or click Apply in Options.
+- **Vanilla Reset** restores Config-XML's session-local overrides where they are still owned by the mod. Detected external changes are preserved. It does not edit your custom file or rebuild existing buildings.
+- Switching modes or removing entries from a valid custom file restores previous overrides that are no longer requested.
+- Invalid fields or malformed XML abort application before writes; missing prefabs (e.g. unowned DLC) are reported and skipped. A report is written to `ModsData/ConfigXML/PrefabStatus_*.txt`.
+- Workplace and deathcare processing-rate changes verify both managed prefab and ECS values. Other supported custom fields use their original initialization hook and only managed values are verified; use these advanced changes carefully.
 - For existing buildings, you need to rebuild them to see new values.
 - New mod versions should not overwrite your custom Config.xml in ModsData/ConfigXML.
-- If you want a clean starting point, use the "Reset new Config.xml" button in options.
+- If you want a clean starting point, use the "Reset to Default Config" button in Options. A backup is created before replacement.
 
 ### Customizing the parameters
 - As for now the mod allows to change any parameter that is stored as either an integer number (so Enums too) or a float number. This covers like 90% of params :)
@@ -44,7 +48,8 @@ Number of configured buildings and extensions: **222**.
 - The mod does NOT modify save files or game systems.
 
 ### Known Issues
-- Nothing at the moment.
+- Existing buildings may retain their prior workplace values. Vanilla Reset is a prefab reset, not a city-wide reconstruction.
+- Other mods changing the same fields cannot always be distinguished from Config-XML, particularly custom reflection fields; inspect the report.
 
 ### [Changelog](./CHANGELOG.md)
 

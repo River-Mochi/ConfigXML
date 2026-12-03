@@ -80,6 +80,9 @@ namespace ConfigXML
                 // Actions tab: Buttons (custom only)
                 // -----------------------------
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VanillaReset)), "恢复原版" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.VanillaReset)), "撤销 Config-XML 的修改，保留检测到的其他模组修改。已有建筑可能需要重建。" },
+
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenConfigFile)), "打开 CONFIG 文件夹" },
                 {
                     m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenConfigFile)),
@@ -113,7 +116,7 @@ namespace ConfigXML
                 },
                 {
                     m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "用默认（预设）文件覆盖 <ModsData/ConfigXML/Config.xml>？\n\n新文件会替换现有文件。"
+                    "用默认（预设）文件覆盖 <ModsData/ConfigXML/Config.xml>？\n\n新文件会替换现有文件。" + "\n\n" + "重置前会备份自定义文件。"
                 },
 
                 // ----------------------------------
@@ -154,15 +157,8 @@ namespace ConfigXML
                 // Debug tab: status, dumps, reset, verbose
                 // --------------------------------------
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "导出 Prefab 状态（1次）" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)),
-                    "**进阶玩家**\n" +
-                    "• 一次性检查：记录 Config.xml 里每个 prefab 是 OK 还是 Missing。\n" +
-                    "• 补丁后用来看看哪些条目不匹配了。\n" +
-                    "• 没买的 DLC 导致 Missing 很正常。\n\n" +
-                    "• 输出文件：<ModsData/ConfigXML/PrefabStatus_PRESETS.txt> 或 <PrefabStatus_CUSTOM.txt>"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "检查配置" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "检查预制件、组件、字段和当前数值，不应用修改。报告：ModsData/ConfigXML/PrefabStatus_*.txt。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "导出组件字段（1次）" },
                 {
@@ -184,7 +180,7 @@ namespace ConfigXML
                 },
                 {
                     m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "用默认文件覆盖 <ModsData/ConfigXML/Config.xml>？\n任何自定义修改都会被替换。"
+                    "用默认文件覆盖 <ModsData/ConfigXML/Config.xml>？\n任何自定义修改都会被替换。" + "\n\n" + "重置前会备份自定义文件。"
                 },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "详细日志（仅调试）" },
