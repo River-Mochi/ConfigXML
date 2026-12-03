@@ -162,9 +162,11 @@ namespace ConfigXML
 
         private static object ParseValue(Type type, FieldXml field)
         {
+            // Legacy Config.xml files may contain both numeric attributes.
+            // Match the actual prefab field type, as the original parser did.
             if (type == typeof(float))
             {
-                if (!field.ValueFloatSpecified || field.ValueIntSpecified || !field.ValueFloat.HasValue)
+                if (!field.ValueFloatSpecified || !field.ValueFloat.HasValue)
                 {
                     throw new InvalidDataException("Expected valueFloat.");
                 }
@@ -176,7 +178,7 @@ namespace ConfigXML
                 return value;
             }
 
-            if (!field.ValueIntSpecified || field.ValueFloatSpecified || !field.ValueInt.HasValue)
+            if (!field.ValueIntSpecified || !field.ValueInt.HasValue)
             {
                 throw new InvalidDataException("Expected valueInt.");
             }
