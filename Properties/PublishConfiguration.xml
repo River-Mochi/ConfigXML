@@ -7,83 +7,83 @@
 <ShortDescription Value="Increases number of workers and other small adjustments for Service Buildings." />
 <!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 <LongDescription>
-**Config-XML**
+    **Config-XML**
 
-自由调整城市服务建筑的员工数量！中文详情见下方 ↓
+    自由调整城市服务建筑的员工数量！中文详情见下方 ↓
 
-Adjust the number of workers and other supported settings for service buildings. Includes ready-to-use presets for **222 buildings and extensions**.
+    Adjust the number of workers and other supported settings for service buildings. Includes ready-to-use presets for **222 buildings and extensions**.
 
-Just install and play, or customize the editable XML file yourself.
+    Just install and play, or customize the editable XML file yourself.
 
-### Quick-Start
+    ### Quick-Start
 
-- ✅ **Recommended Presets** — Just select and play!
-- **Use Custom File** — Customize building values yourself.
-- **Vanilla Reset** — Undo Config-XML's own prefab changes where possible, without removing the mod.
-- Wages automatically scale with worker numbers.
-- Rebuild existing buildings to see new worker counts.
+    - ✅ **Recommended Presets** — Just select and play!
+    - **Use Custom File** — Customize building values yourself.
+    - **Vanilla Reset** — Undo Config-XML's own prefab changes where possible, without removing the mod.
+    - Wages automatically scale with worker numbers.
+    - Rebuild existing buildings to see new worker counts.
 
-### Details - Curated Presets
+    ### Details - Curated Presets
 
-- Adjusted worker numbers for 222 service buildings and extensions.
-- Improved education requirements for selected workplaces, plus other small adjustments.
-- Better utilize large buildings that previously had few workers, and potentially reduce unemployment.
-- Example: University is normally 170 workers. The preset increases this to 400 for a large campus with 15,000 students.
-- Also adjust student and passenger capacity with [Adjust School Capacity](https://mods.paradoxplaza.com/mods/123887/Windows) and [Adjust Transit Capacity](https://mods.paradoxplaza.com/mods/123738/Windows).
+    - Adjusted worker numbers for 222 service buildings and extensions.
+    - Improved education requirements for selected workplaces, plus other small adjustments.
+    - Better utilize large buildings that previously had few workers, and potentially reduce unemployment.
+    - Example: University is normally 170 workers. The preset increases this to 400 for a large campus with 15,000 students.
+    - Also adjust student and passenger capacity with [Adjust School Capacity](https://mods.paradoxplaza.com/mods/123887/Windows) and [Adjust Transit Capacity](https://mods.paradoxplaza.com/mods/123738/Windows).
 
-### Power Users
+    ### Power Users
 
-- Select **Use Custom File** in Options, then click **Open Config Folder**.
-- Edit and save Config.xml using Notepad++ or another text editor. Instructions and examples are included.
-- Click **Apply New Config Now** to load your changes without restarting the game.
-- **Reset Custom XML** replaces your custom file with the Recommended Presets. Your old file is backed up. Click Apply to use the new file.
-- Switch between Presets, Custom and Vanilla Reset at any time.
-- One-shot Apply and Scan reports help identify missing prefabs or invalid XML entries.
+    - Select **Use Custom File** in Options, then click **Open Config Folder**.
+    - Edit and save Config.xml using Notepad++ or another text editor. Instructions and examples are included.
+    - Click **Apply New Config Now** to load your changes without restarting the game.
+    - **Reset Custom XML** replaces your custom file with the Recommended Presets. Your old file is backed up. Click Apply to use the new file.
+    - Switch between Presets, Custom and Vanilla Reset at any time.
+    - One-shot Apply and Scan reports help identify missing prefabs or invalid XML entries.
 
-### Notes
+    ### Notes
 
-- DLC entries only apply to available prefabs.
-- **Safety:** No direct save file modifications, no Harmony patches, and no additional simulation systems.
-- Safe to remove at any time. Existing buildings may retain their previous worker counts; new buildings use vanilla values.
-- **Performance:** Lightweight mod with no per-frame systems. Changes are applied once at startup, when switching configuration modes, or when clicking Apply.
-- Designed to work alongside [Adjust School Capacity](https://mods.paradoxplaza.com/mods/123887/Windows), [Adjust Transit Capacity](https://mods.paradoxplaza.com/mods/123738/Windows), [Magic Mail](https://mods.paradoxplaza.com/mods/125343/Windows), [Magic Garbage](https://mods.paradoxplaza.com/mods/124159/Windows), [Magic Hearse](https://mods.paradoxplaza.com/mods/123497/Windows) and [Achievement Fixer](https://mods.paradoxplaza.com/mods/121256/Windows).
-- Avoid conflicts with other mods or custom configurations that modify the same prefab fields.
+    - DLC entries only apply to available prefabs.
+    - **Safety:** No direct save file modifications, no Harmony patches, and no additional simulation systems.
+    - Safe to remove at any time. Existing buildings may retain their previous worker counts; new buildings use vanilla values.
+    - **Performance:** Lightweight mod with no per-frame systems. Changes are applied once at startup, when switching configuration modes, or when clicking Apply.
+    - Designed to work alongside [Adjust School Capacity](https://mods.paradoxplaza.com/mods/123887/Windows), [Adjust Transit Capacity](https://mods.paradoxplaza.com/mods/123738/Windows), [Magic Mail](https://mods.paradoxplaza.com/mods/125343/Windows), [Magic Garbage](https://mods.paradoxplaza.com/mods/124159/Windows), [Magic Hearse](https://mods.paradoxplaza.com/mods/123497/Windows) and [Achievement Fixer](https://mods.paradoxplaza.com/mods/121256/Windows).
+    - Avoid conflicts with other mods or custom configurations that modify the same prefab fields.
 
-### 11 Languages
+    ### 11 Languages
 
-- English, Français, Deutsch, Español, Italiano
-- 日本語, 한국어, 简体中文, 繁體中文
-- Polski, Português Brasileiro
+    - English, Français, Deutsch, Español, Italiano
+    - 日本語, 한국어, 简体中文, 繁體中文
+    - Polski, Português Brasileiro
 
-### Support and Feedback
+    ### Support and Feedback
 
-- If you like this free mod, click Like 👍 (top right) so more players can discover it.
-- Feedback and contributions welcome via GitHub or Discord (right side of page).
+    - Support by clicking the Like 👍 (top right) so more players can discover it.
+    - Feedback and code contributions welcome via [GitHub](https://github.com/River-Mochi/ConfigXML) | [Discord](https://discord.gg/HTav7ARPs2) (icons on the right side).
 
-### CREDITS
+    ### CREDITS
 
-- River-Mochi - author
-- Thanks to Infixo for original City Services Rebalance mod (retired)
-- Fans of the mod who kept hope alive
-- BugsyG, Dorin - testing
+    - River-Mochi - author
+    - Thanks to Infixo for original City Services Rebalance mod (retired)
+    - Fans of the mod who kept hope alive
+    - BugsyG, Dorin - testing
 
-────────────────────────────
+    ────────────────────────────
 
-### 中文简介 · Config-XML
+    ### 中文简介 · Config-XML
 
-调整城市服务建筑的员工数量及部分其他参数，内置 **222 个建筑和扩展设施**的推荐预设。
+    调整城市服务建筑的员工数量及部分其他参数，内置 **222 个建筑和扩展设施**的推荐预设。
 
-- **推荐预设：** 选择即可使用，无需手动修改文件。
-- **自定义文件：** 在设置中打开配置文件夹，编辑并保存 Config.xml，再点击应用，无需重启游戏。
-- **恢复原版：** 尽可能撤销本模组对建筑预制件的修改，无需卸载模组。
-- **重置自定义 XML：** 将自定义文件恢复为推荐预设，自动备份旧文件。
-- 已有建筑可能需要重建才能使用新的员工数量。
-- 不直接修改存档，无逐帧运行的系统，性能开销很小。
-- 支持简体中文设置界面。
+    - **推荐预设：** 选择即可使用，无需手动修改文件。
+    - **自定义文件：** 在设置中打开配置文件夹，编辑并保存 Config.xml，再点击应用，无需重启游戏。
+    - **恢复原版：** 尽可能撤销本模组对建筑预制件的修改，无需卸载模组。
+    - **重置自定义 XML：** 将自定义文件恢复为推荐预设，自动备份旧文件。
+    - 已有建筑可能需要重建才能使用新的员工数量。
+    - 不直接修改存档，无逐帧运行的系统，性能开销很小。
+    - 支持简体中文设置界面。
 
-作者：River-Mochi
+    作者：River-Mochi
 
-本模组免费、开源。如果你喜欢它，请点击右上角的点赞 👍，让更多玩家发现它！欢迎通过 GitHub 或 Discord 反馈问题和建议。
+    本模组免费、开源。如果你喜欢它，请点击右上角的点赞 👍，让更多玩家发现它！欢迎通过 GitHub 或 Discord 反馈问题和建议。
 
 </LongDescription>
 <!--Thumbnail-->
