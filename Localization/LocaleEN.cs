@@ -80,6 +80,9 @@ namespace ConfigXML
                 // Actions tab: Buttons (custom only)
                 // -----------------------------
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VanillaReset)), "Vanilla Reset" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.VanillaReset)), "Remove Config-XML changes from prefabs. Detected changes from other mods are preserved. Existing buildings may need rebuilding." },
+
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenConfigFile)), "OPEN CONFIG FOLDER" },
                 {
                     m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenConfigFile)),
@@ -102,19 +105,9 @@ namespace ConfigXML
                     "Apply changes to any *new* service building?\nAre you sure?"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "Reset to Default Config" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "**START OVER** button.\n\n" +
-                    "**Overwrite Config.xml** with a fresh default file (includes presets).\n" +
-                    "• Use this if the custom file is corrupt or you want a clean reset.\n\n" +
-                    "• Close any open Config.xml files before Reset.\n" +
-                    "• Copies to: <ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "Overwrite <ModsData/ConfigXML/Config.xml> with default (presets) file?\n\nNew file REPLACES existing file."
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "Reset Custom XML" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)), "Replace your custom Config.xml with the Recommended Presets. Your old file is backed up. Click Apply to use the new file." },
+                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)), "Replace your custom Config.xml with the Recommended Presets? Your old file will be backed up." },
 
                 // ----------------------------------
                 // Actions tab: How to use Config.xml
@@ -151,18 +144,14 @@ namespace ConfigXML
                 },
 
                 // --------------------------------------
-                // Debug tab: status, dumps, reset, verbose
+                // Debug tab: reports, dumps, verbose
                 // --------------------------------------
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Dump Prefab Status to log" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)),
-                    "POWER USERS\n" +
-                    "• One-time checks: logs whether each prefab in Config.xml is OK or Missing.\n" +
-                    "• Useful after patches to see which entries no longer match.\n" +
-                    "• Missing prefabs from DLC you don’t own is normal.\n\n" +
-                    "• Output file: <ModsData/ConfigXML/PrefabStatus_PRESETS.txt> or <PrefabStatus_CUSTOM.txt>"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Scan configuration" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "Check prefabs, components, fields and values without applying changes. Report: ModsData/ConfigXML/Config_ScanReport.txt." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenReportFolder)), "Open report folder" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenReportFolder)), "Open the folder containing Config_ApplyReport.txt and Config_ScanReport.txt." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "Dump Component Fields (one-shot)" },
                 {
@@ -175,17 +164,6 @@ namespace ConfigXML
                     "Warning: outputs a large file.\n\nLocation: <ModsData/ConfigXML/ComponentFields_PRESETS.txt> or <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "Reset to Default (make new Config.xml)" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "**Same** Reset button as Actions tab.\n" +
-                    "**Overwrites Config.xml** with the default file.\n" +
-                    "• File: <ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "Overwrite <ModsData/ConfigXML/Config.xml> with the default file?\nAny custom changes will be replaced."
-                },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "Verbose logs (debug only)" },
                 {

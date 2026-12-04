@@ -80,6 +80,9 @@ namespace ConfigXML
                 // Actions tab: Buttons (custom only)
                 // -----------------------------
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VanillaReset)), "恢復原版" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.VanillaReset)), "撤銷 Config-XML 的修改，保留偵測到的其他模組修改。現有建築可能需要重建。" },
+
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenConfigFile)), "開啟 CONFIG 資料夾" },
                 {
                     m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenConfigFile)),
@@ -102,19 +105,9 @@ namespace ConfigXML
                     "要把變更套用到任何*新建*服務建築嗎？\n確定？"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "重設為預設 config" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "**重新開始** 按鈕。\n\n" +
-                    "**用全新的預設檔覆蓋 Config.xml**（包含預設）。\n" +
-                    "• 自訂檔壞掉或想清空重來就用它。\n\n" +
-                    "• Reset 前先關掉正在開著的 Config.xml。\n" +
-                    "• 複製到：<ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "用預設（預設集）檔覆蓋 <ModsData/ConfigXML/Config.xml>？\n\n新檔案會取代現有檔案。"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "重設自訂 XML" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)), "用推薦預設取代自訂 Config.xml。舊檔案會備份。點擊套用以使用新檔案。" },
+                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)), "確定用推薦預設取代自訂 Config.xml？舊檔案會備份。" },
 
                 // ----------------------------------
                 // Actions tab: How to use Config.xml
@@ -151,18 +144,14 @@ namespace ConfigXML
                 },
 
                 // --------------------------------------
-                // Debug tab: status, dumps, reset, verbose
+                // Debug tab: reports, dumps, verbose
                 // --------------------------------------
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "輸出 Prefab 狀態（1次）" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)),
-                    "**進階玩家**\n" +
-                    "• 一次性檢查：記錄 Config.xml 內每個 prefab 是 OK 或 Missing。\n" +
-                    "• 更新補丁後用來看哪些條目不再匹配。\n" +
-                    "• 沒買的 DLC 導致 Missing 很正常。\n\n" +
-                    "• 輸出檔：<ModsData/ConfigXML/PrefabStatus_PRESETS.txt> 或 <PrefabStatus_CUSTOM.txt>"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "檢查設定" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "檢查預製件、元件、欄位和目前數值，不套用修改。報告：ModsData/ConfigXML/Config_ScanReport.txt。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenReportFolder)), "開啟報告資料夾" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenReportFolder)), "開啟包含 Config_ApplyReport.txt 和 Config_ScanReport.txt 的資料夾。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "輸出元件欄位（1次）" },
                 {
@@ -175,17 +164,6 @@ namespace ConfigXML
                     "警告：會輸出很大的檔案。\n\n位置：<ModsData/ConfigXML/ComponentFields_PRESETS.txt> 或 <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "重設為預設（重建 Config.xml）" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "和「操作」分頁的 Reset **同一個**按鈕。\n" +
-                    "**用預設檔覆蓋 Config.xml**。\n" +
-                    "• 檔案：<ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "用預設檔覆蓋 <ModsData/ConfigXML/Config.xml>？\n任何自訂修改都會被取代。"
-                },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "詳細日誌（僅除錯）" },
                 {

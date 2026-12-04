@@ -80,6 +80,9 @@ namespace ConfigXML
                 // Actions tab: Buttons (custom only)
                 // -----------------------------
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VanillaReset)), "バニラ設定に戻す" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.VanillaReset)), "Config-XML による変更を元に戻します。他の MOD の変更を検出した場合は維持します。既存の建物は再建が必要な場合があります。" },
+
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenConfigFile)), "CONFIG フォルダを開く" },
                 {
                     m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenConfigFile)),
@@ -102,19 +105,9 @@ namespace ConfigXML
                     "*新しい* サービス建物に変更を適用する？\n本当にOK？"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "デフォルト Config にリセット" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "**最初から** ボタン。\n\n" +
-                    "**Config.xml を上書き** して、まっさらなデフォルトファイルに戻します（プリセット入り）。\n" +
-                    "• カスタムが壊れた/きれいにリセットしたい時に。\n\n" +
-                    "• Reset 前に開いてる Config.xml は閉じてね。\n" +
-                    "• コピー先: <ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "<ModsData/ConfigXML/Config.xml> をデフォルト（プリセット）ファイルで上書きする？\n\n新しいファイルは既存ファイルを置き換えます。"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "カスタム XML をリセット" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)), "カスタム Config.xml を推奨プリセットで置き換えます。元のファイルはバックアップされます。新しいファイルを使うには「適用」を押してください。" },
+                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)), "カスタム Config.xml を推奨プリセットで置き換えますか？ 元のファイルはバックアップされます。" },
 
                 // ----------------------------------
                 // Actions tab: How to use Config.xml
@@ -151,18 +144,14 @@ namespace ConfigXML
                 },
 
                 // --------------------------------------
-                // Debug tab: status, dumps, reset, verbose
+                // Debug tab: reports, dumps, verbose
                 // --------------------------------------
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Prefab ステータスをログに出力" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)),
-                    "**上級者向け**\n" +
-                    "• 1回だけチェック: Config.xml の各 prefab が OK / Missing かをログに出します。\n" +
-                    "• パッチ後に、合わなくなった項目の確認に便利。\n" +
-                    "• 未所持DLCの Missing は普通です。\n\n" +
-                    "• 出力ファイル: <ModsData/ConfigXML/PrefabStatus_PRESETS.txt> または <PrefabStatus_CUSTOM.txt>"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "設定を確認" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "プレハブ、コンポーネント、フィールドと値を変更せず確認します。レポート: ModsData/ConfigXML/Config_ScanReport.txt" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenReportFolder)), "レポートフォルダーを開く" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenReportFolder)), "Config_ApplyReport.txt と Config_ScanReport.txt のあるフォルダーを開きます。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "コンポーネント項目をダンプ（1回）" },
                 {
@@ -175,17 +164,6 @@ namespace ConfigXML
                     "注意: 大きいファイルが出ます。\n\n場所: <ModsData/ConfigXML/ComponentFields_PRESETS.txt> または <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "デフォルトにリセット（Config.xml再作成）" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "アクションタブの Reset と**同じ**ボタン。\n" +
-                    "**Config.xml をデフォルトで上書き**します。\n" +
-                    "• ファイル: <ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "<ModsData/ConfigXML/Config.xml> をデフォルトファイルで上書きする？\nカスタム変更は置き換えになります。"
-                },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "詳細ログ（デバッグ用）" },
                 {

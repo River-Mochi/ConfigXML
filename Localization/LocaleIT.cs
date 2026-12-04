@@ -80,6 +80,9 @@ namespace ConfigXML
                 // Actions tab: Buttons (custom only)
                 // -----------------------------
 
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VanillaReset)), "Ripristina valori originali" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.VanillaReset)), "Annulla le modifiche di Config-XML. Conserva le modifiche rilevate di altre mod. Gli edifici esistenti potrebbero richiedere la ricostruzione." },
+
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenConfigFile)), "APRI CARTELLA CONFIG" },
                 {
                     m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenConfigFile)),
@@ -102,19 +105,9 @@ namespace ConfigXML
                     "Applicare le modifiche a qualsiasi *nuovo* edificio di servizio?\nConfermi?"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "Ripristina Config predefinita" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "Pulsante **RICOMINCIA**.\n\n" +
-                    "**Sovrascrive Config.xml** con un file predefinito pulito (include i preset).\n" +
-                    "• Utile se il file personalizzato è corrotto o vuoi un reset.\n\n" +
-                    "• Chiudi eventuali Config.xml aperti prima del ripristino.\n" +
-                    "• Copia in: <ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "Sovrascrivere <ModsData/ConfigXML/Config.xml> con il file predefinito (preset)?\n\nIl nuovo file SOSTITUISCE quello esistente."
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "Ripristina XML personalizzato" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)), "Sostituisce il tuo Config.xml personalizzato con i preset consigliati. Il vecchio file viene salvato. Premi Applica per usare il nuovo file." },
+                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)), "Sostituire il tuo Config.xml con i preset consigliati? Verrà salvata una copia del vecchio file." },
 
                 // ----------------------------------
                 // Actions tab: How to use Config.xml
@@ -151,18 +144,14 @@ namespace ConfigXML
                 },
 
                 // --------------------------------------
-                // Debug tab: status, dumps, reset, verbose
+                // Debug tab: reports, dumps, verbose
                 // --------------------------------------
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Esporta stato prefab (una volta)" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)),
-                    "**UTENTI AVANZATI**\n" +
-                    "• Controllo una tantum: indica se ogni prefab in Config.xml è OK o mancante.\n" +
-                    "• Utile dopo patch per trovare voci non più valide.\n" +
-                    "• Prefab mancanti di DLC non posseduti: normale.\n\n" +
-                    "• File di output: <ModsData/ConfigXML/PrefabStatus_PRESETS.txt> o <PrefabStatus_CUSTOM.txt>"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Controlla configurazione" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "Controlla prefab, componenti, campi e valori senza modifiche. Rapporto: ModsData/ConfigXML/Config_ScanReport.txt." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenReportFolder)), "Apri cartella dei rapporti" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenReportFolder)), "Apre la cartella con Config_ApplyReport.txt e Config_ScanReport.txt." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "Esporta campi componenti (una volta)" },
                 {
@@ -175,17 +164,6 @@ namespace ConfigXML
                     "Attenzione: genera un file grande.\n\nPercorso: <ModsData/ConfigXML/ComponentFields_PRESETS.txt> o <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "Ripristina predefinito (nuovo Config.xml)" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "**Stesso** pulsante Reset dell’Actions tab.\n" +
-                    "**Sovrascrive Config.xml** con il file predefinito.\n" +
-                    "• File: <ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "Sovrascrivere <ModsData/ConfigXML/Config.xml> con il file predefinito?\nLe modifiche personalizzate verranno sostituite."
-                },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "Log dettagliati (solo debug)" },
                 {

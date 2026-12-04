@@ -6,240 +6,326 @@
 // all copies or substantial portions of this code.
 // ================= </copyright> ======================
 
-// File: Config/ConfigTool.Apply.cs
-// Purpose: Apply path (load config, dedupe, iterate prefabs) for Config-XML.
-
+// Apply and validate configurations once, on demand.
 namespace ConfigXML
 {
-    using Game.Prefabs;               // PrefabSystem, PrefabBase, ComponentBase, PrefabID
-    using System;                     // Exception
-    using System.Collections.Generic; // HashSet
-    using System.Globalization;       // CultureInfo
-    using System.IO;                  // File, FileInfo
-    using System.Text;                // StringBuilder
-    using System.Threading;           // Interlocked
-    using Unity.Entities;             // Entity, EntityManager, World
+    using Game.Prefabs;
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Threading;
+    using Unity.Entities;
+    using UnityEngine;
 
     public static partial class ConfigTool
     {
-        public static bool isLatePrefabsActive = false;
-
-        private static PrefabSystem? m_PrefabSystem;
-        private static EntityManager m_EntityManager;
-
+        private static PrefabSystem? s_PrefabSystem;
+        private static EntityManager s_EntityManager;
+        private static World? s_World;
         private static int s_IsApplying;
+        private static readonly Dictionary<(ComponentBase, string), OwnedField> s_Owned = new();
 
-        private static string? s_LastApplySignature;
-        private static bool s_LastApplyWasLocal; // True = CUSTOM, False = PRESETS
-
-        private static readonly object s_WarnLock = new object();
-        private static readonly HashSet<string> s_WarnedKeys = new HashSet<string>();
-
-        private static int s_FieldsChangedThisApply;
-        private static int s_ComponentsPatchedThisApply;
-        private static int s_PrefabsPatchedThisApply;
-        private static int s_InitCallsThisApply;
-        private static int s_UnsupportedSkipsThisApply;
-
-        private static void WarnOnce(string key, string message)
+        internal static void ClearSession()
         {
-            bool shouldLog;
-            lock (s_WarnLock)
-            {
-                shouldLog = s_WarnedKeys.Add(key);
-            }
-
-            if (shouldLog)
-            {
-                Mod.Warn(message);
-            }
+            s_Owned.Clear();
+            s_PrefabSystem = null;
+            s_World = null;
         }
 
-        private static string BuildFileSignature(string path)
+        public static void ReadAndApply(bool validateOnly = false)
         {
-            try
-            {
-                if (!File.Exists(path))
-                {
-                    return "missing";
-                }
-
-                var fi = new FileInfo(path);
-                return fi.Length.ToString(CultureInfo.InvariantCulture) + "|" +
-                       fi.LastWriteTimeUtc.Ticks.ToString(CultureInfo.InvariantCulture);
-            }
-            catch
-            {
-                return "unknown";
-            }
-        }
-
-        private static bool ShouldSkipApply(bool useCustom, string signature)
-        {
-            if (string.IsNullOrEmpty(signature) || signature == "missing" || signature == "unknown")
-            {
-                return false;
-            }
-
-            return s_LastApplySignature == signature && s_LastApplyWasLocal == useCustom;
-        }
-
-        private static void ConfigurePrefab(PrefabBase prefab, PrefabXml prefabConfig, Entity entity)
-        {
-            bool prefabPatched = false;
-
-            if (ConfigureComponent(prefab, prefabConfig, prefab, entity))
-            {
-                prefabPatched = true;
-            }
-
-            if (prefab.components != null)
-            {
-                foreach (ComponentBase component in prefab.components)
-                {
-                    if (component == null)
-                    {
-                        continue;
-                    }
-
-                    if (ConfigureComponent(prefab, prefabConfig, component, entity))
-                    {
-                        prefabPatched = true;
-                    }
-                }
-            }
-
-            if (prefabPatched)
-            {
-                s_PrefabsPatchedThisApply++;
-            }
-        }
-
-        private static string BuildApplyDoneLine(int ok, int missingOrNoEntity)
-        {
-            // Base is always shown.
-            var sb = new StringBuilder(128);
-            sb.Append(Mod.ModTag);
-            sb.Append(" Apply done. OK=");
-            sb.Append(ok);
-            sb.Append(", Missing/NoEntity=");
-            sb.Append(missingOrNoEntity);
-
-            // Only show patch counters when they actually change something.
-            if (s_PrefabsPatchedThisApply != 0)
-            {
-                sb.Append(", PrefabsPatched=");
-                sb.Append(s_PrefabsPatchedThisApply);
-            }
-
-            if (s_ComponentsPatchedThisApply != 0)
-            {
-                sb.Append(", ComponentsPatched=");
-                sb.Append(s_ComponentsPatchedThisApply);
-            }
-
-            if (s_FieldsChangedThisApply != 0)
-            {
-                sb.Append(", FieldsChanged=");
-                sb.Append(s_FieldsChangedThisApply);
-            }
-
-            return sb.ToString();
-        }
-
-        public static void ReadAndApply()
-        {
-            // Silent guard prevents accidental extra log lines from UI double-trigger.
-            if (Interlocked.Exchange(ref s_IsApplying, 1) == 1)
+            if (!Mod.PrefabsReady || Interlocked.Exchange(ref s_IsApplying, 1) == 1)
             {
                 return;
             }
 
             try
             {
-                s_FieldsChangedThisApply = 0;
-                s_ComponentsPatchedThisApply = 0;
-                s_PrefabsPatchedThisApply = 0;
-                s_InitCallsThisApply = 0;
-                s_UnsupportedSkipsThisApply = 0;
-
-                string assetPath = Mod.GetAssetPathSafe();
-                bool useCustom = Mod.setting != null && Mod.setting.UseLocalConfig;
-
-                // Signature is built from the actual resolved path used (preset may fall back to custom).
-                string configPathUsed = useCustom
-                    ? ConfigToolXml.GetLocalConfigPathResolved(assetPath)
-                    : ConfigToolXml.GetPresetConfigPathResolved(assetPath);
-
-                string sig = BuildFileSignature(configPathUsed);
-
-                if (ShouldSkipApply(useCustom, sig))
-                {
-                    return;
-                }
-
-                ConfigurationXml? config = useCustom
-                    ? ConfigToolXml.LoadLocalConfig(assetPath)
-                    : ConfigToolXml.LoadPresetConfig(assetPath);
-
-                if (config == null || config.Prefabs == null || config.Prefabs.Count == 0)
-                {
-                    Mod.Warn("ConfigTool.ReadAndApply: no configuration data loaded; nothing to apply.");
-                    return;
-                }
-
-                // Line 1 of 2 (exact wording you requested)
-                Mod.Log(useCustom
-                    ? $"{Mod.ModTag} Apply CUSTOM Config.xml (ModsData)."
-                    : $"{Mod.ModTag} Apply PRESETS Config.xml (DLL folder).");
-
                 World? world = World.DefaultGameObjectInjectionWorld;
-                if (world == null)
+                if (world == null || !world.IsCreated)
                 {
-                    Mod.Warn("ConfigTool.ReadAndApply: default ECS world not available; skip configuration.");
+                    Mod.Warn("Config-XML: ECS world unavailable.");
                     return;
                 }
 
-                try
+                if (s_World != world)
                 {
-                    m_PrefabSystem = world.GetOrCreateSystemManaged<PrefabSystem>();
-                    m_EntityManager = world.EntityManager;
+                    ClearSession();
+                    s_World = world;
                 }
-                catch (Exception ex)
+
+                s_PrefabSystem = world.GetOrCreateSystemManaged<PrefabSystem>();
+                s_EntityManager = world.EntityManager;
+
+                bool vanilla = Mod.setting?.VanillaReset == true;
+                bool custom = Mod.setting?.UseLocalConfig == true;
+                string mode = vanilla ? "VANILLA" : custom ? "CUSTOM" : "PRESETS";
+                string assetPath = Mod.GetAssetPathSafe();
+                ConfigurationXml? config = vanilla ? new ConfigurationXml() :
+                    custom ? ConfigToolXml.LoadLocalConfig(assetPath) : ConfigToolXml.LoadPresetConfig(assetPath);
+
+                string directory = Path.Combine(Application.persistentDataPath, "ModsData", Mod.ModId);
+                Directory.CreateDirectory(directory);
+                string path = Path.Combine(directory, validateOnly ? "Config_ScanReport.txt" : "Config_ApplyReport.txt");
+                using StreamWriter report = new StreamWriter(path);
+                report.WriteLine($"Config-XML {mode} | {(validateOnly ? "SCAN ONLY" : "APPLY")} | {DateTime.Now:O}");
+                report.WriteLine("Missing DLC prefabs are normal. Managed-only values are not verified against ECS.");
+                if (config == null)
                 {
-                    Mod.Warn($"ConfigTool.ReadAndApply: failed to get PrefabSystem/EntityManager: {ex.GetType().Name}: {ex.Message}");
+                    report.WriteLine("INVALID XML: previous live configuration retained.");
+                    Mod.Warn("Config-XML: cannot load configuration; previous live values retained.");
                     return;
                 }
 
-                int ok = 0;
-                int missingOrNoEntity = 0;
-
-                foreach (PrefabXml prefabXml in config.Prefabs)
+                var desired = new Dictionary<(ComponentBase, string), TargetField>();
+                var prefabIds = new HashSet<PrefabID>();
+                int found = 0, missing = 0, invalid = 0;
+                foreach (PrefabXml entry in config.Prefabs)
                 {
-                    PrefabID prefabID = new PrefabID(prefabXml.Type, prefabXml.Name);
-
-                    if (m_PrefabSystem.TryGetPrefab(prefabID, out PrefabBase prefab) &&
-                        m_PrefabSystem.TryGetEntity(prefab, out Entity entity))
+                    PrefabID id = new PrefabID(entry.Type, entry.Name);
+                    if (!prefabIds.Add(id))
                     {
-                        ok++;
-                        ConfigurePrefab(prefab, prefabXml, entity);
+                        report.WriteLine($"INVALID duplicate prefab: {entry}");
+                        invalid++;
+                        continue;
+                    }
+
+                    if (!s_PrefabSystem.TryGetPrefab(id, out PrefabBase prefab) ||
+                        !s_PrefabSystem.TryGetEntity(prefab, out Entity entity))
+                    {
+                        report.WriteLine($"MISSING/NO_ENTITY {entry}");
+                        missing++;
+                        continue;
+                    }
+
+                    found++;
+                    foreach (ComponentXml componentConfig in entry.Components)
+                    {
+                        ComponentBase? component = FindComponent(prefab, componentConfig.Name);
+                        if (component == null)
+                        {
+                            report.WriteLine($"MISSING_COMPONENT {entry}/{componentConfig.Name}");
+                            invalid++;
+                            continue;
+                        }
+
+                        foreach (FieldXml field in componentConfig.Fields)
+                        {
+                            try
+                            {
+                                TargetField target = BuildTarget(prefab, entity, component, componentConfig.Name, field);
+                                var key = (component, target.Name);
+                                if (desired.ContainsKey(key))
+                                {
+                                    throw new InvalidDataException("Duplicate field.");
+                                }
+
+                                desired.Add(key, target);
+                                s_Owned.TryGetValue(key, out OwnedField? owned);
+                                report.WriteLine($"VALID {target.Label}: original={(owned != null ? owned.OriginalManaged : target.ReadManaged())} managed={target.ReadManaged()} requested={target.Requested}" +
+                                    (target.ReadEcs != null ? $" ECS={target.ReadEcs()}" : " [managed only]"));
+                            }
+                            catch (Exception ex)
+                            {
+                                invalid++;
+                                report.WriteLine($"INVALID {entry}/{componentConfig.Name}.{field.Name}: {ex.Message}");
+                            }
+                        }
+                    }
+                }
+
+                report.WriteLine($"Validation: Prefabs={config.Prefabs.Count}, Found={found}, Missing={missing}, ValidFields={desired.Count}, Invalid={invalid}");
+                if (validateOnly || invalid > 0)
+                {
+                    if (validateOnly)
+                    {
+                        foreach (var entry in s_Owned)
+                        {
+                            if (!desired.ContainsKey(entry.Key))
+                            {
+                                report.WriteLine($"PREVIOUS_OVERRIDE {entry.Value.Target.Label}: original={entry.Value.OriginalManaged}, last applied={entry.Value.LastManaged}");
+                            }
+                        }
+                    }
+                    report.WriteLine(validateOnly ? "Scan only: no changes applied." : "Apply aborted: previous live configuration retained.");
+                    string summary = $"{Mod.ModTag} {mode} {(validateOnly ? "scan" : "apply aborted")}: Found={found}, Missing={missing}, Invalid={invalid}. See {path}";
+                    if (invalid > 0)
+                    {
+                        Mod.Warn(summary);
                     }
                     else
                     {
-                        missingOrNoEntity++;
+                        Mod.Log(summary);
+                    }
+                    return;
+                }
+
+                int changed = 0, restored = 0, conflicts = 0, failed = 0;
+                var groups = new Dictionary<ComponentBase, List<FieldEdit>>();
+                var relinquished = new List<(ComponentBase, string)>();
+                foreach (var entry in s_Owned)
+                {
+                    if (desired.ContainsKey(entry.Key))
+                    {
+                        continue;
+                    }
+
+                    OwnedField owned = entry.Value;
+                    if (!IsCurrent(owned.Target))
+                    {
+                        report.WriteLine($"STALE {owned.Target.Label}: prefab replaced; no restoration.");
+                        conflicts++;
+                        relinquished.Add(entry.Key);
+                        continue;
+                    }
+
+                    try
+                    {
+                        if (!owned.StillOwned())
+                        {
+                            report.WriteLine($"CONFLICT {owned.Target.Label}: preserve external values and restore only matching values.");
+                            conflicts++;
+                            if (owned.Target.ReadEcs == null)
+                            {
+                                relinquished.Add(entry.Key);
+                                continue;
+                            }
+                        }
+
+                        AddEdit(groups, new FieldEdit(owned.Target, owned, true));
+                    }
+                    catch (Exception ex)
+                    {
+                        report.WriteLine($"RESTORE_CHECK_FAILED {owned.Target.Label}: {ex.Message}");
+                        failed++;
                     }
                 }
 
-                s_LastApplySignature = BuildFileSignature(configPathUsed);
-                s_LastApplyWasLocal = useCustom;
+                foreach (var entry in desired)
+                {
+                    TargetField target = entry.Value;
+                    s_Owned.TryGetValue(entry.Key, out OwnedField? owned);
+                    if (owned != null && (!IsCurrent(owned.Target) || owned.Target.Entity != target.Entity))
+                    {
+                        owned = null;
+                    }
 
-                // Line 2 of 2 (counters only when non-zero)
-                Mod.Log(BuildApplyDoneLine(ok, missingOrNoEntity));
+                    try
+                    {
+                        AddEdit(groups, new FieldEdit(target, owned, false));
+                    }
+                    catch (Exception ex)
+                    {
+                        failed++;
+                        report.WriteLine($"READ_FAILED {target.Label}: {ex.Message}");
+                    }
+                }
+
+                // Preserve ownership after a failed read/write so a later reset can retry.
+                foreach (var key in relinquished)
+                {
+                    s_Owned.Remove(key);
+                }
+
+                foreach (List<FieldEdit> group in groups.Values)
+                {
+                    try
+                    {
+                        ApplyGroup(group);
+                        foreach (FieldEdit edit in group)
+                        {
+                            var key = (edit.Target.Component, edit.Target.Name);
+                            if (edit.Restore)
+                            {
+                                s_Owned.Remove(key);
+                                restored++;
+                            }
+                            else
+                            {
+                                if (!Equals(edit.BeforeManaged, edit.AfterManaged) || !Equals(edit.BeforeEcs, edit.AfterEcs))
+                                {
+                                    changed++;
+                                }
+
+                                if (Equals(edit.OriginalManaged, edit.AfterManaged) && Equals(edit.OriginalEcs, edit.AfterEcs))
+                                {
+                                    s_Owned.Remove(key);
+                                }
+                                else
+                                {
+                                    s_Owned[key] = new OwnedField(edit);
+                                }
+                            }
+
+                            report.WriteLine($"{(edit.Restore ? "RESTORED" : "APPLIED")} {edit.Target.Label}: original={edit.OriginalManaged}, before={edit.BeforeManaged}, requested={edit.AfterManaged}, actual={edit.Target.ReadManaged()}" +
+                                (edit.Target.ReadEcs != null ? $", ECS original={edit.OriginalEcs}, ECS requested={edit.AfterEcs}, ECS actual={edit.Target.ReadEcs()}" : " [managed only]"));
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        failed++;
+                        report.WriteLine($"APPLY_FAILED {group[0].Target.Label}: {ex.Message}");
+                    }
+                }
+
+                report.WriteLine($"Summary: Changed={changed}, Restored={restored}, Conflicts={conflicts}, FailedGroups={failed}, OwnedFields={s_Owned.Count}");
+                string result = $"{Mod.ModTag} {mode} apply: Found={found}, Missing={missing}, Changed={changed}, Restored={restored}, Conflicts={conflicts}, Failed={failed}. See {path}";
+                if (failed > 0 || conflicts > 0)
+                {
+                    Mod.Warn(result);
+                }
+                else
+                {
+                    Mod.Log(result);
+                }
+            }
+            catch (Exception ex)
+            {
+                Mod.Warn($"Config-XML apply failed: {ex.GetType().Name}: {ex.Message}");
             }
             finally
             {
                 Interlocked.Exchange(ref s_IsApplying, 0);
             }
+        }
+
+        private static void AddEdit(Dictionary<ComponentBase, List<FieldEdit>> groups, FieldEdit edit)
+        {
+            if (!groups.TryGetValue(edit.Target.Component, out List<FieldEdit> group))
+            {
+                group = new List<FieldEdit>();
+                groups.Add(edit.Target.Component, group);
+            }
+            group.Add(edit);
+        }
+
+        private static bool IsCurrent(TargetField target)
+        {
+            return s_PrefabSystem != null && target.Component != null && target.Prefab != null &&
+                s_PrefabSystem.TryGetEntity(target.Prefab, out Entity entity) &&
+                entity == target.Entity && s_EntityManager.Exists(entity) &&
+                (ReferenceEquals(target.Component, target.Prefab) ||
+                    (target.Prefab.components != null && target.Prefab.components.Contains(target.Component)));
+        }
+
+        private static ComponentBase? FindComponent(PrefabBase prefab, string name)
+        {
+            string actual = name == "IndustrialProcess" ? "ProcessingCompany" : name;
+            if (prefab.GetType().Name == actual)
+            {
+                return prefab;
+            }
+            if (prefab.components != null)
+            {
+                foreach (ComponentBase component in prefab.components)
+                {
+                    if (component != null && component.GetType().Name == actual)
+                    {
+                        return component;
+                    }
+                }
+            }
+            return null;
         }
     }
 }

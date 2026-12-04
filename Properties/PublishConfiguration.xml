@@ -9,56 +9,81 @@
 <LongDescription>
 **Config-XML**
 
-- This mod potentially allows for virtually any change to Service buildings.
-- At the moment, it mainly increases number of workers in Services buildings and other small adjustments (see below for details).
-- You could just install it as-is with no custom edits.
-- Think of this mod as a simple text-like file that players can edit (or not since a nice preset file is included). This is a more traditional modding approach that lets you see code values yourself.
-- Prefab info is applied before any city is loaded, so no game system required (means essentially no performance impact).
+自由调整城市服务建筑的员工数量！中文详情见下方 ↓
 
-Number of **preset** buildings and extensions: **222**.
+Adjust the number of workers and other supported settings for service buildings. Includes ready-to-use presets for **222 buildings and extensions**.
+
+Just install and play, or customize the editable XML file yourself.
 
 ### Quick-Start
 
-- ✅ Just select "PRESETS" and done.
-- Curated presets increase the **number of workers** and other small adjustments (details below).
-- Wages are scaled up/down (game senses worker change and auto adjusts).
+- ✅ **Recommended Presets** — Just select and play!
+- **Use Custom File** — Customize building values yourself.
+- **Vanilla Reset** — Undo Config-XML's own prefab changes where possible, without removing the mod.
+- Wages automatically scale with worker numbers.
+- Rebuild existing buildings to see new worker counts.
 
 ### Details - Curated Presets
-- All buildings have more workers. Required education level for jobs is adjusted in 'some' buildings, and other allowed tweaks.
-- Presets design: some have only a few more workers, and some have many.
-- Better utilize large buildings that previously had few workers, and may help reduce unemployment.
-- Example: University is normally 170 workers, this mod preset increases it to 400 as this is a big campus for 15,000 students.
-- Rebuild existing buildings to see new config changes.
-- Add these companion mods to also <a href="https://mods.paradoxplaza.com/mods/123887/Windows">Increase Students</a> or <a href="https://mods.paradoxplaza.com/mods/123738/Windows">Transit Passengers</a>
-- See Power Users if you want to adjust the presets yourself.
+
+- Adjusted worker numbers for 222 service buildings and extensions.
+- Improved education requirements for selected workplaces, plus other small adjustments.
+- Better utilize large buildings that previously had few workers, and potentially reduce unemployment.
+- Example: University is normally 170 workers. The preset increases this to 400 for a large campus with 15,000 students.
+- Also adjust student and passenger capacity with [Adjust School Capacity](https://mods.paradoxplaza.com/mods/123887/Windows) and [Adjust Transit Capacity](https://mods.paradoxplaza.com/mods/123738/Windows).
 
 ### Power Users
-- Easily tweak all player adjustable config file as you wish.
-- ✅ Open Options > Custom > [Open Config folder] to create a customizable Config.xml file.
-- Refer to info / examples in Config.xml for how to add / alter components (edit with Notepad++ or similar).
-- New changes can be "Applied" even during the game without a restart (options menu).
+
+- Select **Use Custom File** in Options, then click **Open Config Folder**.
+- Edit and save Config.xml using Notepad++ or another text editor. Instructions and examples are included.
+- Click **Apply New Config Now** to load your changes without restarting the game.
+- **Reset Custom XML** replaces your custom file with the Recommended Presets. Your old file is backed up. Click Apply to use the new file.
+- Switch between Presets, Custom and Vanilla Reset at any time.
+- One-shot Apply and Scan reports help identify missing prefabs or invalid XML entries.
 
 ### Notes
 
-- DLC entries only work if you own the DLC and can plop the items.
-- Safety: mod does **not** modify save files or any game systems.
-- Can be removed at any time - already plopped buildings retain modded values and new buildings will have vanilla values.
-- Performance: this is a lightweight configuration mod. It only does a short pass when applying settings (on game load or when you click APPLY).
-It does not add any per-frame systems, so it essentially has no impact on performance.
-- Works with mods: Adjust School, Adjust Transit, <a href="https://mods.paradoxplaza.com/mods/125343/Windows">Magic Mail</a>, <a href="https://mods.paradoxplaza.com/mods/124159/Windows">Magic Garbage</a>, as this mod is focused on the number of workers and those do not.
-- <a href="https://mods.paradoxplaza.com/mods/123497/Windows">Magic Hearse</a> and <a href="https://mods.paradoxplaza.com/mods/121256/Windows">Achievement Fixer</a> also works with this.
-- Pretty much any mod that doesn't also adjust worker numbers should be good.
-- Technically, this mod allows for virtually any changes to Service buildings. At the moment, it mainly increases number of workers
-in Services buildings and other small adjustments. I encourage contribution to the mod and PRs on GitHub to expand the mod config abilities.
+- DLC entries only apply to available prefabs.
+- **Safety:** No direct save file modifications, no Harmony patches, and no additional simulation systems.
+- Safe to remove at any time. Existing buildings may retain their previous worker counts; new buildings use vanilla values.
+- **Performance:** Lightweight mod with no per-frame systems. Changes are applied once at startup, when switching configuration modes, or when clicking Apply.
+- Designed to work alongside [Adjust School Capacity](https://mods.paradoxplaza.com/mods/123887/Windows), [Adjust Transit Capacity](https://mods.paradoxplaza.com/mods/123738/Windows), [Magic Mail](https://mods.paradoxplaza.com/mods/125343/Windows), [Magic Garbage](https://mods.paradoxplaza.com/mods/124159/Windows), [Magic Hearse](https://mods.paradoxplaza.com/mods/123497/Windows) and [Achievement Fixer](https://mods.paradoxplaza.com/mods/121256/Windows).
+- Avoid conflicts with other mods or custom configurations that modify the same prefab fields.
 
 ### 11 Languages
-- Hello, Bonjour, Hallo, Hola, Ciao, こんにちは, 안녕하세요, 你好, 你好, Cześć, Olá
+
+- English, Français, Deutsch, Español, Italiano
+- 日本語, 한국어, 简体中文, 繁體中文
+- Polski, Português Brasileiro
+
+### Support and Feedback
+
+- Support by clicking the Like 👍 (top right) so more players can discover it.
+- Feedback and code contributions welcome via [GitHub](https://github.com/River-Mochi/ConfigXML) | [Discord](https://discord.gg/HTav7ARPs2) (icons on the right side).
 
 ### CREDITS
-- River-Mochi author
+
+- River-Mochi - author
 - Thanks to Infixo for original City Services Rebalance mod (retired)
 - Fans of the mod who kept hope alive
 - BugsyG, Dorin - testing
+
+────────────────────────────
+
+### 中文简介 · Config-XML
+
+调整城市服务建筑的员工数量及部分其他参数，内置 **222 个建筑和扩展设施**的推荐预设。
+
+- **推荐预设：** 选择即可使用，无需手动修改文件。
+- **自定义文件：** 在设置中打开配置文件夹，编辑并保存 Config.xml，再点击应用，无需重启游戏。
+- **恢复原版：** 尽可能撤销本模组对建筑预制件的修改，无需卸载模组。
+- **重置自定义 XML：** 将自定义文件恢复为推荐预设，自动备份旧文件。
+- 已有建筑可能需要重建才能使用新的员工数量。
+- 不直接修改存档，无逐帧运行的系统，性能开销很小。
+- 支持简体中文设置界面。
+
+作者：River-Mochi
+
+本模组免费、开源。如果你喜欢它，请点击右上角的点赞 👍，让更多玩家发现它！欢迎通过 GitHub 或 Discord 反馈问题和建议。
 
 </LongDescription>
 <!--Thumbnail-->
@@ -77,7 +102,7 @@ in Services buildings and other small adjustments. I encourage contribution to t
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/config-xml.1878625/" />
 <!--Version of the mod-->
-<ModVersion Value="0.7.3" />
+<ModVersion Value="0.8.0" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
@@ -86,6 +111,10 @@ in Services buildings and other small adjustments. I encourage contribution to t
 <!--ChangeLog Value="" /-->
 <ChangeLog>
 - Update for game version 1.7.0
+- Switch between Recommended Presets, the Custom XML or Vanilla Reset without restarting the game.
+- Added Vanilla Reset mode, configuration validation and improved reports.
+- Reset Custom XML backs up the old file before replacing it with presets.
+- Simplified diagnostic reports; retired Config_Dump.xml generation.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon-->
 <ExternalLink Type="discord" Url="https://discord.gg/HTav7ARPs2" />

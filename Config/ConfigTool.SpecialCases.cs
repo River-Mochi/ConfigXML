@@ -6,61 +6,56 @@
 // all copies or substantial portions of this code.
 // ================= </copyright> ======================
 
-// File: Config/ConfigTool.SpecialCases.cs
-// Purpose: Explicit special-case patchers (no reflection) for Config-XML.
-
+// Targeted ECS field updates for known prefab components.
 namespace ConfigXML
 {
-    using Game.Prefabs;    // PrefabBase, ComponentBase
-    using UnityEngine;     // Mathf
+    using Game.Prefabs;
+    using System;
+    using System.Reflection;
+    using Unity.Entities;
 
     public static partial class ConfigTool
     {
-        private static bool TryPatchProcessingCompanyProcess(PrefabBase prefab, PrefabXml prefabConfig, ComponentBase component)
+        private static bool TryBindEcs(TargetField target)
         {
-            // Key off the name so Config.xml can target "IndustrialProcess" even though it's a struct inside ProcessingCompany.
-            if (component.GetType().Name != "ProcessingCompany")
+            if (target.Component is Workplace)
             {
-                return false;
+                string name = target.Name == "m_Workplaces" ? "m_MaxWorkers" : target.Name;
+                return BindEcsField<WorkplaceData>(target, name);
             }
 
-            if (!prefabConfig.TryGetComponent("IndustrialProcess", out ComponentXml structConfig))
+            if (target.Component is DeathcareFacility)
             {
-                return false;
-            }
-
-            // IMPORTANT: this is the prefab ComponentBase type, not the ECS IComponentData type.
-            if (!(component is Game.Prefabs.ProcessingCompany comp))
-            {
-                return false;
-            }
-
-            bool patched = false;
-            var oldProc = comp.process;
-
-            if (structConfig.TryGetField("m_MaxWorkersPerCell", out FieldXml mwpcField) && mwpcField.ValueFloatSpecified)
-            {
-                float newVal = mwpcField.ValueFloat ?? oldProc.m_MaxWorkersPerCell;
-                if (!Mathf.Approximately(oldProc.m_MaxWorkersPerCell, newVal))
+                // Capacity changes can alter archetypes. Keep the legacy initialization
+                // path for other custom fields; the shipped rate is a direct update.
+                if (target.Name == "m_ProcessingRate")
                 {
-                    comp.process.m_MaxWorkersPerCell = newVal;
-                    s_FieldsChangedThisApply++;
-                    patched = true;
+                    return BindEcsField<DeathcareFacilityData>(target, target.Name);
                 }
             }
+            return false;
+        }
 
-            if (structConfig.TryGetField("m_Output.m_Amount", out FieldXml outAmtField) && outAmtField.ValueIntSpecified)
+        private static bool BindEcsField<T>(TargetField target, string fieldName)
+            where T : unmanaged, IComponentData
+        {
+            FieldInfo? field = typeof(T).GetField(fieldName, BindingFlags.Instance | BindingFlags.Public);
+            if (field == null || field.FieldType != target.Requested.GetType())
             {
-                int newVal = outAmtField.ValueInt ?? oldProc.m_Output.m_Amount;
-                if (oldProc.m_Output.m_Amount != newVal)
-                {
-                    comp.process.m_Output.m_Amount = newVal;
-                    s_FieldsChangedThisApply++;
-                    patched = true;
-                }
+                return false;
             }
-
-            return patched;
+            if (!s_EntityManager.HasComponent<T>(target.Entity))
+            {
+                throw new InvalidOperationException($"Missing ECS component {typeof(T).Name}.");
+            }
+            target.ReadEcs = () => field.GetValue(s_EntityManager.GetComponentData<T>(target.Entity))!;
+            target.WriteEcs = value =>
+            {
+                object boxed = s_EntityManager.GetComponentData<T>(target.Entity);
+                field.SetValue(boxed, value);
+                s_EntityManager.SetComponentData(target.Entity, (T)boxed);
+            };
+            return true;
         }
     }
 }

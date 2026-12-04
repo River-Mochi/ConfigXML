@@ -18,7 +18,6 @@ namespace ConfigXML
     {
         // File names
         private static readonly string _configFileName = "Config.xml";
-        private static readonly string _dumpFileName = "Config_Dump.xml";   // snapshot
         private static readonly string _readmeFileName = "README_Config.txt";
 
         // One-time migration from old mod folder.
@@ -35,7 +34,7 @@ namespace ConfigXML
         // Path helpers
         // --------------------
 
-        private static string GetConfigDirectory()
+        internal static string GetConfigDirectory()
         {
             var root = Application.persistentDataPath;
             var dir = Path.Combine(root, "ModsData", Mod.ModId);
@@ -61,44 +60,5 @@ namespace ConfigXML
             return Path.Combine(dir, _readmeFileName);
         }
 
-        private static string GetConfigDumpFilePath()
-        {
-            var dir = GetConfigDirectory();
-            return Path.Combine(dir, _dumpFileName);
-        }
-
-        // --------------------------------------------
-        // Resolved path helpers (match load behavior)
-        // --------------------------------------------
-
-        internal static string GetCustomConfigPathResolved(string assetPath)
-        {
-            EnsureModsDataSeeded(assetPath);
-            return GetConfigFilePath();
-        }
-
-        // Back-compat name (older code used “local” to mean ModsData CUSTOM).
-        internal static string GetLocalConfigPathResolved(string assetPath)
-        {
-            return GetCustomConfigPathResolved(assetPath);
-        }
-
-        internal static string GetPresetConfigPathResolved(string assetPath)
-        {
-            // Mirrors LoadPresetConfig(): if we can't find shipped, we fall back to CUSTOM.
-            var assetDir = GetAssetDirectorySafe(assetPath);
-            if (string.IsNullOrEmpty(assetDir))
-            {
-                return GetCustomConfigPathResolved(assetPath);
-            }
-
-            var shippedPath = Path.Combine(assetDir, _configFileName);
-            if (!File.Exists(shippedPath))
-            {
-                return GetCustomConfigPathResolved(assetPath);
-            }
-
-            return shippedPath;
-        }
     }
 }

@@ -1,5 +1,11 @@
 ## Changelog
 
+- v0.8.0 (game 1.7.0)
+  - Apply after prefab loading; validate configuration and report results.
+  - Added Vanilla Reset and restoration of removed overrides.
+  - Reset Custom XML backs up the old file before replacing it with presets.
+  - Keep only the latest Apply and manual Scan reports; retire Config_Dump.xml generation.
+
 - v0.7.0 (2026-01-01)
   - Renamed mod to **Config-XML**.
   - Added Japanese (日本語) and Traditional Chinese (繁體中文) translations.

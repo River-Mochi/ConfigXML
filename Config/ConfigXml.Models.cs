@@ -180,6 +180,10 @@ namespace ConfigXML
             }
         }
 
+        // XmlSerializer uses the CLR property names for ShouldSerialize.
+        public bool ShouldSerializeXmlValueInt() => ValueIntSpecified;
+        public bool ShouldSerializeXmlValueFloat() => ValueFloatSpecified;
+
         public override string ToString()
         {
             var res = $"{Name}=";
