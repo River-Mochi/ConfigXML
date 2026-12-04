@@ -58,7 +58,7 @@ Just install and play, or customize the editable XML file yourself.
 ### Support and Feedback
 
 - Support by clicking the Like 👍 (top right) so more players can discover it.
-- Feedback and code contributions welcome via [GitHub](https://github.com/River-Mochi/ConfigXML) | [Discord](https://discord.gg/HTav7ARPs2) (icons on the right side).
+- Feedback and code contributions welcome via [GitHub](https://github.com/River-Mochi/ConfigXML) | [Discord](https://discord.gg/gwXgvtyhjc) (icons on the right side).
 
 ### CREDITS
 
@@ -117,6 +117,6 @@ Just install and play, or customize the editable XML file yourself.
 - Simplified diagnostic reports; retired Config_Dump.xml generation.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon-->
-<ExternalLink Type="discord" Url="https://discord.gg/HTav7ARPs2" />
+<ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
 <ExternalLink Type="github" Url="https://github.com/River-Mochi/ConfigXML" />
 </Publish>
