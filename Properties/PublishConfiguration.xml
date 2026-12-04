@@ -102,7 +102,7 @@ Just install and play, or customize the editable XML file yourself.
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/config-xml.1878625/" />
 <!--Version of the mod-->
-<ModVersion Value="0.7.3" />
+<ModVersion Value="0.8.0" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
@@ -111,8 +111,8 @@ Just install and play, or customize the editable XML file yourself.
 <!--ChangeLog Value="" /-->
 <ChangeLog>
 - Update for game version 1.7.0
-- Apply after prefab loading; restore previous overrides when switching modes.
-- Added Vanilla Reset, configuration validation and improved reports.
+- Switch between Recommended Presets, the Custom XML or Vanilla Reset without restarting the game.
+- Added Vanilla Reset mode, configuration validation and improved reports.
 - Reset Custom XML backs up the old file before replacing it with presets.
 - Simplified diagnostic reports; retired Config_Dump.xml generation.
 </ChangeLog>

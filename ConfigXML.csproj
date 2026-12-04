@@ -1,10 +1,10 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <Configurations>Debug;Release</Configurations>
 
     <!-- Single source of truth for version number -->
-    <Version>0.7.3</Version>
+    <Version>0.8.0</Version>
     <GameVersion>1.7.*</GameVersion>
     <AssemblyVersion>$(Version).0</AssemblyVersion>
     <FileVersion>$(Version).0</FileVersion>
