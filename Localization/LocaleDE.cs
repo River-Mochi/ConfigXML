@@ -105,19 +105,9 @@ namespace ConfigXML
                     "Änderungen auf *neue* Service-Gebäude anwenden?\nBist du sicher?"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "Auf Standard-Config zurücksetzen" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "**NEUSTART**-Button.\n\n" +
-                    "**Überschreibt Config.xml** mit einer frischen Standarddatei (inkl. Presets).\n" +
-                    "• Nützlich bei defekter Custom-Datei oder für einen sauberen Reset.\n\n" +
-                    "• Offene Config.xml vorher schließen.\n" +
-                    "• Kopiert nach: <ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "<ModsData/ConfigXML/Config.xml> mit Standard (Presets) überschreiben?\n\nNeue Datei ERSETZT die vorhandene." + "\n\n" + "Vor dem Zurücksetzen wird eine Sicherung erstellt."
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "Eigene XML zurücksetzen" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)), "Ersetzt deine eigene Config.xml durch die empfohlenen Presets. Die alte Datei wird gesichert. Klicke auf Anwenden, um die neue Datei zu nutzen." },
+                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)), "Eigene Config.xml durch die empfohlenen Presets ersetzen? Die alte Datei wird gesichert." },
 
                 // ----------------------------------
                 // Actions tab: How to use Config.xml
@@ -158,7 +148,7 @@ namespace ConfigXML
                 // --------------------------------------
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Konfiguration prüfen" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "Prüft Vorlagen, Komponenten, Felder und Werte ohne Änderungen. Bericht: ModsData/ConfigXML/PrefabStatus_*.txt." },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "Prüft Vorlagen, Komponenten, Felder und Werte ohne Änderungen. Bericht: ModsData/ConfigXML/Config_ScanReport.txt." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "Komponentenfelder exportieren (einmalig)" },
                 {
@@ -171,17 +161,9 @@ namespace ConfigXML
                     "Warnung: erzeugt eine große Datei.\n\nOrt: <ModsData/ConfigXML/ComponentFields_PRESETS.txt> oder <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "Auf Standard zurücksetzen (neues Config.xml)" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "**Gleicher** Reset-Button wie im Aktionen-Tab.\n" +
-                    "**Überschreibt Config.xml** mit der Standarddatei.\n" +
-                    "• Datei: <ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "<ModsData/ConfigXML/Config.xml> mit Standard überschreiben?\nEigene Änderungen werden ersetzt." + "\n\n" + "Vor dem Zurücksetzen wird eine Sicherung erstellt."
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "Eigene XML zurücksetzen" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)), "Ersetzt deine eigene Config.xml durch die empfohlenen Presets. Die alte Datei wird gesichert. Wähle die eigene Datei und klicke auf Anwenden." },
+                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)), "Eigene Config.xml durch die empfohlenen Presets ersetzen? Die alte Datei wird gesichert." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "Ausführliche Logs (nur Debug)" },
                 {

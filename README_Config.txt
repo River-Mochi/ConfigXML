@@ -1,13 +1,13 @@
 Config.xml - Service Building Changes
 
-README_Config.txt last update: Jan 1, 2026
+README_Config.txt last update: Dec 4, 2026
 SHORT GUIDE
 
 Modes: Recommended Presets, Use Custom File, Vanilla Reset.
 Vanilla Reset restores session-local prefab overrides still owned by Config-XML; it does not overwrite Config.xml or rebuild existing buildings.
 Switching modes or removing entries restores obsolete overrides when possible.
 Invalid fields abort application before writes; missing DLC prefabs are reported and skipped.
-Debug > Scan configuration checks fields without applying. See ModsData/ConfigXML/PrefabStatus_*.txt.
+Debug > Scan configuration checks fields without applying. See ModsData/ConfigXML/Config_ScanReport.txt.
 
 ======= EASY START =========
 1. a. Options UI, select Custom > Open Folder, use Notepad++ app (or similar) to open Config.xml.
@@ -31,14 +31,16 @@ Debug > Scan configuration checks fields without applying. See ModsData/ConfigXM
 6. IMPORTANT
    a. Do NOT modify fields that hold other data types, arrays, references, etc. This may crash the game.
    b. Use local Config.xml for your own parameters.
-   c. Read the one-shot PrefabStatus report for validation and applied values.
+   c. Read Config_ApplyReport.txt for applied values.
 
 7. Examples below, e.g., can change HighSchool01 from 30 to 50 employees. All new high schools will have higher maximum workers.
    a. Options Settings: "APPLY" must be clicked for file changes to be updated and applied.
    b. Only new buildings get the new employee numbers, you have to delete/remake old buildings for the change.
-   c. If you mess up and want an all new Config.xml, use Reset to Default Config. The old custom file is backed up first.
-8. Config_Dump.xml is just a clean, serialized copy of whatever the mod successfully loaded
-   a. Don't worry about this file, it's auto generated from Config.xml.
+   c. If you mess up and want an all new Config.xml, use Reset Custom XML. The old custom file is backed up first. Click Apply to use the replacement.
+8. Reports in ModsData/ConfigXML:
+   a. Config_ApplyReport.txt: latest application, including Vanilla Reset.
+   b. Config_ScanReport.txt: latest manual scan (no live changes).
+   c. Short summaries are in Logs/ConfigXML.log.
 9. This Mod focuses on safely changing the **number of Workers** at all Service buildings.
    a. Use other mods if you want to change other things about Service buildings.
    b. Game will automatically scale the wages with the change of workers.
@@ -51,7 +53,7 @@ Debug > Scan configuration checks fields without applying. See ModsData/ConfigXM
    - Workplace Complexity: only main building matters :( extensions just add new workers but their Complexity is ignored :( -->
 - Note: Patch 1.1.10f1 - 2024-10-24 Workplace component has new "m_MinimumWorkersLimit" property. All of these start at minimum 15
   - College01, ElementarySchool01, ElementarySchool02, ElementarySchool03, HighSchool01, HighSchool02, HighSchool03, MedicalUniversity01, TechnicalUniversity01, University01
-- Experiment with job education levels or worker numbers carefully :) at worst you can use the reset button to make fresh new copy of this file
+- Experiment with job education levels or worker numbers carefully :) at worst you can use Reset Custom XML to make fresh new copy of this file
 
 ====== Migration Notes ==========
 Old "RealCity" Settings file: recommended to delete with game OFF: ..\ModsSettings\RealCity
@@ -66,4 +68,4 @@ d: Full path of old file:  \Users\YourName\AppData\LocalLow\Colossal Order\Citie
 e. Copy your old building changes directly into the new ModsData\ConfigXML\Config.xml 
 f. Or copy your entire old file to  "..\ModsData\ConfigXML\" 
     - however if you do this you might miss out on any extra buildings or options added to the newest Mod updated Config file.
-    - Use Reset button in Options if you ever want a new Config.xml file based on the newest version released.
+    - Use Reset Custom XML in Options if you ever want a new Config.xml file based on the newest version released.

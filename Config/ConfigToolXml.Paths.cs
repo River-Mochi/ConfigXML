@@ -18,7 +18,6 @@ namespace ConfigXML
     {
         // File names
         private static readonly string _configFileName = "Config.xml";
-        private static readonly string _dumpFileName = "Config_Dump.xml";   // snapshot
         private static readonly string _readmeFileName = "README_Config.txt";
 
         // One-time migration from old mod folder.
@@ -59,12 +58,6 @@ namespace ConfigXML
         {
             var dir = GetConfigDirectory();
             return Path.Combine(dir, _readmeFileName);
-        }
-
-        private static string GetConfigDumpFilePath()
-        {
-            var dir = GetConfigDirectory();
-            return Path.Combine(dir, _dumpFileName);
         }
 
     }

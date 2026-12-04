@@ -3,7 +3,8 @@
 - v0.7.3 (game 1.7.0)
   - Apply after prefab loading; validate configuration and report results.
   - Added Vanilla Reset and restoration of removed overrides.
-  - Back up custom Config.xml before resetting.
+  - Reset Custom XML backs up the old file before replacing it with presets.
+  - Keep only the latest Apply and manual Scan reports; retire Config_Dump.xml generation.
 
 - v0.7.0 (2026-01-01)
   - Renamed mod to **Config-XML**.

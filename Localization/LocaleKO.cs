@@ -105,19 +105,9 @@ namespace ConfigXML
                     "*새로 지을* 서비스 건물에 변경을 적용할까요?\n진짜로요?"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "기본 Config 로 리셋" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "**처음부터** 버튼.\n\n" +
-                    "**Config.xml 을 덮어쓰기** 해서 새 기본 파일로 되돌립니다(프리셋 포함).\n" +
-                    "• 커스텀 파일이 깨졌거나 깔끔하게 리셋하고 싶을 때.\n\n" +
-                    "• Reset 전에 열려있는 Config.xml 은 닫아주세요.\n" +
-                    "• 복사 위치: <ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "<ModsData/ConfigXML/Config.xml> 을 기본(프리셋) 파일로 덮어쓸까요?\n\n새 파일이 기존 파일을 교체합니다." + "\n\n" + "초기화 전에 사용자 파일을 백업합니다."
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "사용자 XML 초기화" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)), "사용자 Config.xml을 추천 프리셋으로 교체합니다. 기존 파일은 백업됩니다. 새 파일을 사용하려면 적용을 누르세요." },
+                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)), "사용자 Config.xml을 추천 프리셋으로 교체할까요? 기존 파일은 백업됩니다." },
 
                 // ----------------------------------
                 // Actions tab: How to use Config.xml
@@ -158,7 +148,7 @@ namespace ConfigXML
                 // --------------------------------------
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "설정 검사" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "변경 없이 프리팹, 컴포넌트, 필드 및 값을 검사합니다. 보고서: ModsData/ConfigXML/PrefabStatus_*.txt" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "변경 없이 프리팹, 컴포넌트, 필드 및 값을 검사합니다. 보고서: ModsData/ConfigXML/Config_ScanReport.txt" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "컴포넌트 필드 덤프(1회)" },
                 {
@@ -171,17 +161,9 @@ namespace ConfigXML
                     "경고: 큰 파일이 생성됩니다.\n\n위치: <ModsData/ConfigXML/ComponentFields_PRESETS.txt> 또는 <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "기본값으로 리셋(Config.xml 새로 만들기)" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "작업 탭의 Reset 과 **같은** 버튼입니다.\n" +
-                    "**Config.xml 을 기본 파일로 덮어쓰기** 합니다.\n" +
-                    "• 파일: <ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "<ModsData/ConfigXML/Config.xml> 을 기본 파일로 덮어쓸까요?\n커스텀 변경사항은 교체됩니다." + "\n\n" + "초기화 전에 사용자 파일을 백업합니다."
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "사용자 XML 초기화" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)), "사용자 Config.xml을 추천 프리셋으로 교체합니다. 기존 파일은 백업됩니다. 사용자 파일을 선택하고 적용을 누르세요." },
+                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)), "사용자 Config.xml을 추천 프리셋으로 교체할까요? 기존 파일은 백업됩니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "상세 로그(디버그 전용)" },
                 {

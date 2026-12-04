@@ -105,19 +105,9 @@ namespace ConfigXML
                     "要把改动应用到任何*新建*服务建筑吗？\n确定？"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "重置为默认 config" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "**重新开始** 按钮。\n\n" +
-                    "**用全新默认文件覆盖 Config.xml**（包含预设）。\n" +
-                    "• 自定义文件损坏或想清空重来就用它。\n\n" +
-                    "• Reset 前先关闭正在打开的 Config.xml。\n" +
-                    "• 复制到：<ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)),
-                    "用默认（预设）文件覆盖 <ModsData/ConfigXML/Config.xml>？\n\n新文件会替换现有文件。" + "\n\n" + "重置前会备份自定义文件。"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfig)), "重置自定义 XML" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfig)), "用推荐预设替换自定义 Config.xml。旧文件会备份。点击应用以使用新文件。" },
+                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfig)), "确定用推荐预设替换自定义 Config.xml？旧文件会备份。" },
 
                 // ----------------------------------
                 // Actions tab: How to use Config.xml
@@ -158,7 +148,7 @@ namespace ConfigXML
                 // --------------------------------------
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "检查配置" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "检查预制件、组件、字段和当前数值，不应用修改。报告：ModsData/ConfigXML/PrefabStatus_*.txt。" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "检查预制件、组件、字段和当前数值，不应用修改。报告：ModsData/ConfigXML/Config_ScanReport.txt。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "导出组件字段（1次）" },
                 {
@@ -171,17 +161,9 @@ namespace ConfigXML
                     "警告：会生成很大的文件。\n\n位置：<ModsData/ConfigXML/ComponentFields_PRESETS.txt> 或 <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "重置为默认（重新生成 Config.xml）" },
-                {
-                    m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "和“操作”页的 Reset **同一个**按钮。\n" +
-                    "**用默认文件覆盖 Config.xml**。\n" +
-                    "• 文件：<ModsData/ConfigXML/Config.xml>"
-                },
-                {
-                    m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)),
-                    "用默认文件覆盖 <ModsData/ConfigXML/Config.xml>？\n任何自定义修改都会被替换。" + "\n\n" + "重置前会备份自定义文件。"
-                },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "重置自定义 XML" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)), "用推荐预设替换自定义 Config.xml。旧文件会备份。选择自定义文件，再点击应用。" },
+                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)), "确定用推荐预设替换自定义 Config.xml？旧文件会备份。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "详细日志（仅调试）" },
                 {

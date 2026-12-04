@@ -66,7 +66,7 @@ namespace ConfigXML
 
                 string directory = Path.Combine(Application.persistentDataPath, "ModsData", Mod.ModId);
                 Directory.CreateDirectory(directory);
-                string path = Path.Combine(directory, "PrefabStatus_" + mode + (validateOnly ? "" : "_Apply") + ".txt");
+                string path = Path.Combine(directory, validateOnly ? "Config_ScanReport.txt" : "Config_ApplyReport.txt");
                 using StreamWriter report = new StreamWriter(path);
                 report.WriteLine($"Config-XML {mode} | {(validateOnly ? "SCAN ONLY" : "APPLY")} | {DateTime.Now:O}");
                 report.WriteLine("Missing DLC prefabs are normal. Managed-only values are not verified against ECS.");

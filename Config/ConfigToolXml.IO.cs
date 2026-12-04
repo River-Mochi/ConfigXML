@@ -324,8 +324,6 @@ namespace ConfigXML
                     Mod.Warn("LoadLocalConfig: configuration loaded but Prefabs list is empty; no overrides requested.");
                 }
 
-                SaveConfig(); // keep dump snapshot, but do not log it
-
                 return _config;
             }
             catch (InvalidOperationException e)
@@ -333,7 +331,7 @@ namespace ConfigXML
                 Mod.Warn(
                     $"LoadLocalConfig: failed to deserialize Config.xml at {configPath}: {e.Message}. " +
                     "File may be malformed. Options:\n" +
-                    "1) Use the mod Reset Default button\n" +
+                    "1) Use the mod Reset Custom XML button\n" +
                     "2) Delete this Config.xml to regenerate on next start\n" +
                     "3) Reinstall the mod.");
                 _config = null;
@@ -344,29 +342,6 @@ namespace ConfigXML
                 Mod.Warn($"LoadLocalConfig: cannot load configuration: {e.GetType().Name}: {e.Message}");
                 _config = null;
                 return null;
-            }
-        }
-
-        public static void SaveConfig()
-        {
-            try
-            {
-                if (_config == null)
-                {
-                    return;
-                }
-
-                var dumpFile = GetConfigDumpFilePath();
-                var serializer = new XmlSerializer(typeof(ConfigurationXml));
-
-                using (var fs = new FileStream(dumpFile, FileMode.Create))
-                {
-                    serializer.Serialize(fs, _config);
-                }
-            }
-            catch (Exception e)
-            {
-                Mod.Warn($"ERROR: cannot save Config_Dump.xml: {e.GetType().Name}: {e.Message}");
             }
         }
 
