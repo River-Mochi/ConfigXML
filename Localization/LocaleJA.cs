@@ -144,11 +144,14 @@ namespace ConfigXML
                 },
 
                 // --------------------------------------
-                // Debug tab: status, dumps, reset, verbose
+                // Debug tab: reports, dumps, verbose
                 // --------------------------------------
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "設定を確認" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "プレハブ、コンポーネント、フィールドと値を変更せず確認します。レポート: ModsData/ConfigXML/Config_ScanReport.txt" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenReportFolder)), "レポートフォルダーを開く" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenReportFolder)), "Config_ApplyReport.txt と Config_ScanReport.txt のあるフォルダーを開きます。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "コンポーネント項目をダンプ（1回）" },
                 {
@@ -161,9 +164,6 @@ namespace ConfigXML
                     "注意: 大きいファイルが出ます。\n\n場所: <ModsData/ConfigXML/ComponentFields_PRESETS.txt> または <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "カスタム XML をリセット" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)), "カスタム Config.xml を推奨プリセットで置き換えます。元のファイルはバックアップされます。カスタムファイルを選択して「適用」を押してください。" },
-                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)), "カスタム Config.xml を推奨プリセットで置き換えますか？ 元のファイルはバックアップされます。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "詳細ログ（デバッグ用）" },
                 {

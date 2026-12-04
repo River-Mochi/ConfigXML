@@ -144,11 +144,14 @@ namespace ConfigXML
                 },
 
                 // --------------------------------------
-                // Debug tab: status, dumps, reset, verbose
+                // Debug tab: reports, dumps, verbose
                 // --------------------------------------
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "Verificar configuração" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "Verifica prefabs, componentes, campos e valores sem alterações. Relatório: ModsData/ConfigXML/Config_ScanReport.txt." },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenReportFolder)), "Abrir pasta de relatórios" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenReportFolder)), "Abre a pasta com Config_ApplyReport.txt e Config_ScanReport.txt." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "Exportar campos de componentes (1x)" },
                 {
@@ -161,9 +164,6 @@ namespace ConfigXML
                     "Aviso: gera um arquivo grande.\n\nLocal: <ModsData/ConfigXML/ComponentFields_PRESETS.txt> ou <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "Resetar XML personalizado" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)), "Substitui seu Config.xml personalizado pelos presets recomendados. O arquivo antigo é salvo como backup. Selecione o arquivo personalizado e clique em Aplicar." },
-                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)), "Substituir seu Config.xml pelos presets recomendados? O arquivo antigo será salvo como backup." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "Logs detalhados (só debug)" },
                 {

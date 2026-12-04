@@ -144,11 +144,14 @@ namespace ConfigXML
                 },
 
                 // --------------------------------------
-                // Debug tab: status, dumps, reset, verbose
+                // Debug tab: reports, dumps, verbose
                 // --------------------------------------
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "检查配置" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "检查预制件、组件、字段和当前数值，不应用修改。报告：ModsData/ConfigXML/Config_ScanReport.txt。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenReportFolder)), "打开报告文件夹" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenReportFolder)), "打开包含 Config_ApplyReport.txt 和 Config_ScanReport.txt 的文件夹。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "导出组件字段（1次）" },
                 {
@@ -161,9 +164,6 @@ namespace ConfigXML
                     "警告：会生成很大的文件。\n\n位置：<ModsData/ConfigXML/ComponentFields_PRESETS.txt> 或 <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "重置自定义 XML" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)), "用推荐预设替换自定义 Config.xml。旧文件会备份。选择自定义文件，再点击应用。" },
-                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)), "确定用推荐预设替换自定义 Config.xml？旧文件会备份。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "详细日志（仅调试）" },
                 {

@@ -144,11 +144,14 @@ namespace ConfigXML
                 },
 
                 // --------------------------------------
-                // Debug tab: status, dumps, reset, verbose
+                // Debug tab: reports, dumps, verbose
                 // --------------------------------------
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "檢查設定" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "檢查預製件、元件、欄位和目前數值，不套用修改。報告：ModsData/ConfigXML/Config_ScanReport.txt。" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenReportFolder)), "開啟報告資料夾" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenReportFolder)), "開啟包含 Config_ApplyReport.txt 和 Config_ScanReport.txt 的資料夾。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "輸出元件欄位（1次）" },
                 {
@@ -161,9 +164,6 @@ namespace ConfigXML
                     "警告：會輸出很大的檔案。\n\n位置：<ModsData/ConfigXML/ComponentFields_PRESETS.txt> 或 <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "重設自訂 XML" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)), "用推薦預設取代自訂 Config.xml。舊檔案會備份。選擇自訂檔案，再點擊套用。" },
-                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)), "確定用推薦預設取代自訂 Config.xml？舊檔案會備份。" },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "詳細日誌（僅除錯）" },
                 {

@@ -55,6 +55,7 @@ namespace ConfigXML
 
         // Keep multiple buttons on one row.
         private const string kCustomButtonsRow = "CustomConfigButtonsRow";
+        private const string kReportButtonsRow = "ReportButtonsRow";
 
         // External links
         private const string kUrlParadoxMods =
@@ -270,6 +271,7 @@ namespace ConfigXML
         // Debug tab: Debug
         // ----------------
 
+        [SettingsUIButtonGroup(kReportButtonsRow)]
         [SettingsUIButton]
         [SettingsUISection(kDebugSection, kDebugGroup)]
         public bool DumpPrefabStatus
@@ -288,6 +290,29 @@ namespace ConfigXML
                 catch (Exception ex)
                 {
                     Mod.Warn($"DumpPrefabStatus failed: {ex.GetType().Name}: {ex.Message}");
+                }
+            }
+        }
+
+        [SettingsUIButtonGroup(kReportButtonsRow)]
+        [SettingsUIButton]
+        [SettingsUISection(kDebugSection, kDebugGroup)]
+        public bool OpenReportFolder
+        {
+            set
+            {
+                if (!value)
+                {
+                    return;
+                }
+
+                try
+                {
+                    OpenWithUnityFileUrl(ConfigToolXml.GetConfigDirectory(), isDirectory: true);
+                }
+                catch (Exception ex)
+                {
+                    Mod.Warn($"Open report folder failed: {ex.GetType().Name}: {ex.Message}");
                 }
             }
         }
@@ -323,22 +348,6 @@ namespace ConfigXML
             set { }
         }
 #endif
-
-        [SettingsUIButton]
-        [SettingsUISection(kDebugSection, kDebugGroup)]
-        [SettingsUIConfirmation]
-        public bool ResetLocalConfigDebug
-        {
-            set
-            {
-                if (!value)
-                {
-                    return;
-                }
-
-                ResetLocalConfigInternal();
-            }
-        }
 
         // Keep the old serialized property for compatibility; no longer shown.
         [SettingsUIHidden]

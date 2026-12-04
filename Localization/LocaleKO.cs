@@ -144,11 +144,14 @@ namespace ConfigXML
                 },
 
                 // --------------------------------------
-                // Debug tab: status, dumps, reset, verbose
+                // Debug tab: reports, dumps, verbose
                 // --------------------------------------
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpPrefabStatus)), "설정 검사" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.DumpPrefabStatus)), "변경 없이 프리팹, 컴포넌트, 필드 및 값을 검사합니다. 보고서: ModsData/ConfigXML/Config_ScanReport.txt" },
+
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.OpenReportFolder)), "보고서 폴더 열기" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.OpenReportFolder)), "Config_ApplyReport.txt와 Config_ScanReport.txt가 있는 폴더를 엽니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.DumpComponentFields)), "컴포넌트 필드 덤프(1회)" },
                 {
@@ -161,9 +164,6 @@ namespace ConfigXML
                     "경고: 큰 파일이 생성됩니다.\n\n위치: <ModsData/ConfigXML/ComponentFields_PRESETS.txt> 또는 <ComponentFields_CUSTOM.txt>"
                 },
 
-                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetLocalConfigDebug)), "사용자 XML 초기화" },
-                { m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetLocalConfigDebug)), "사용자 Config.xml을 추천 프리셋으로 교체합니다. 기존 파일은 백업됩니다. 사용자 파일을 선택하고 적용을 누르세요." },
-                { m_Setting.GetOptionWarningLocaleID(nameof(Setting.ResetLocalConfigDebug)), "사용자 Config.xml을 추천 프리셋으로 교체할까요? 기존 파일은 백업됩니다." },
 
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VerboseLogs)), "상세 로그(디버그 전용)" },
                 {

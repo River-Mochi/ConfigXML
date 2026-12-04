@@ -34,7 +34,7 @@ namespace ConfigXML
         // Path helpers
         // --------------------
 
-        private static string GetConfigDirectory()
+        internal static string GetConfigDirectory()
         {
             var root = Application.persistentDataPath;
             var dir = Path.Combine(root, "ModsData", Mod.ModId);
